@@ -558,17 +558,7 @@ class EventCalendarAjax {
 	}
 
 	public static function get_event_card_image_url( $post_id ) {
-		$image = function_exists( 'get_field' ) ? get_field( 'card_image', $post_id ) : null;
-		if ( is_array( $image ) && ! empty( $image['sizes']['large'] ) ) {
-			return $image['sizes']['large'];
-		}
-		if ( is_array( $image ) && ! empty( $image['url'] ) ) {
-			return $image['url'];
-		}
-		if ( is_numeric( $image ) ) {
-			return wp_get_attachment_image_url( absint( $image ), 'large' );
-		}
-		return get_the_post_thumbnail_url( $post_id, 'large' );
+		return EventImages::get_url( $post_id );
 	}
 
 	public static function get_event_label( $post_id ) {
