@@ -458,45 +458,59 @@ function eco_event_get_google_maps_embed_url( $post_id = null ): string {
 	return 'https://www.google.com/maps?q=' . rawurlencode( implode( ', ', $location_parts ) ) . '&output=embed';
 }
 
+/**
+ * Use the public People name, keeping the post title as a fallback.
+ */
+function eco_event_get_person_name( $person_id ): string {
+	$name = eco_event_get_field( 'name', $person_id, '' );
+	$name = is_string( $name ) ? trim( $name ) : '';
+
+	return '' !== $name ? $name : get_the_title( $person_id );
+}
+
 function eco_event_get_section_heading( string $section, $post_id = null ): array {
 	$post_id = $post_id ?: get_the_ID();
 
 	$defaults = [
 		'intro' => [
+			'eyebrow' => __( 'Insights', 'eco-theme' ),
+			'title'   => __( 'What to expect', 'eco-theme' ),
+		],
+		'benefits' => [
 			'eyebrow' => '',
-			'title'   => __( 'About the event', 'eco-theme' ),
+			'title'   => __( 'Your Benefits', 'eco-theme' ),
 		],
 		'partners' => [
-			'eyebrow' => __( 'Network', 'eco-theme' ),
-			'title'   => __( 'Partners', 'eco-theme' ),
+			'eyebrow' => __( 'Collaboration', 'eco-theme' ),
+			'title'   => __( 'Our partners', 'eco-theme' ),
 		],
 		'impressions' => [
-			'eyebrow' => '',
-			'title'   => __( 'Impressions', 'eco-theme' ),
+			'eyebrow' => __( 'Atmosphere', 'eco-theme' ),
+			'title'   => __( 'Insights into our events', 'eco-theme' ),
 		],
 		'speakers' => [
-			'eyebrow' => __( 'People', 'eco-theme' ),
-			'title'   => __( 'Speakers', 'eco-theme' ),
+			'eyebrow' => __( 'Speakers', 'eco-theme' ),
+			'title'   => __( 'Meet our speakers', 'eco-theme' ),
 		],
 		'agenda' => [
-			'eyebrow' => __( 'Program', 'eco-theme' ),
-			'title'   => __( 'Agenda', 'eco-theme' ),
+			'eyebrow' => __( 'Agenda', 'eco-theme' ),
+			'title'   => __( 'Agenda at a glance', 'eco-theme' ),
 		],
 		'location' => [
-			'eyebrow' => __( 'Place', 'eco-theme' ),
-			'title'   => __( 'Location', 'eco-theme' ),
+			'eyebrow' => __( 'Venue', 'eco-theme' ),
+			'title'   => _x( 'Location', 'Event section title', 'eco-theme' ),
 		],
 		'registration' => [
 			'eyebrow' => __( 'Participation', 'eco-theme' ),
 			'title'   => __( 'Registration', 'eco-theme' ),
 		],
 		'faq' => [
-			'eyebrow' => __( 'Questions', 'eco-theme' ),
+			'eyebrow' => __( 'Good to know', 'eco-theme' ),
 			'title'   => __( 'Frequently asked questions', 'eco-theme' ),
 		],
 		'contacts' => [
 			'eyebrow' => __( 'Contact', 'eco-theme' ),
-			'title'   => __( 'Your Contacts', 'eco-theme' ),
+			'title'   => __( 'Your contacts', 'eco-theme' ),
 		],
 		'series' => [
 			'eyebrow' => '',

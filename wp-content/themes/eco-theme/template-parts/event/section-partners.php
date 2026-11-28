@@ -38,7 +38,7 @@ if ( empty( $partner_groups ) ) {
 
 				<div
 					class="eco-event-partner-group eco-event-partner-group--<?php echo esc_attr( $logo_size ); ?>"
-					<?php echo $color ? 'style="--eco-partner-tier-color: ' . esc_attr( $color ) . ';"' : ''; ?>
+					style="--eco-partner-count: <?php echo esc_attr( count( $partners ) ); ?>;<?php if ( $color ) : ?> --eco-partner-tier-color: <?php echo esc_attr( $color ); ?>;<?php endif; ?>"
 				>
 					<?php if ( $group_heading ) : ?>
 						<div class="eco-event-partner-group__head">

@@ -7,6 +7,7 @@ $post_id  = get_the_ID();
 $intro    = eco_event_get_field( 'intro', $post_id, '' );
 $benefits = eco_event_get_field( 'benefits', $post_id, [] );
 $heading  = eco_event_get_section_heading( 'intro', $post_id );
+$benefits_heading = eco_event_get_section_heading( 'benefits', $post_id );
 
 if ( is_array( $benefits ) ) {
 	$benefits = array_values(
@@ -46,7 +47,7 @@ $single_column = ! $intro || empty( $benefits );
 
 		<?php if ( ! empty( $benefits ) ) : ?>
 			<aside class="eco-event-benefits">
-				<h2><?php esc_html_e( 'Your Benefits', 'eco-theme' ); ?></h2>
+				<h2><?php echo esc_html( $benefits_heading['title'] ); ?></h2>
 				<ul>
 					<?php foreach ( $benefits as $benefit ) : ?>
 						<li><span aria-hidden="true">✓</span><?php echo esc_html( $benefit['text'] ); ?></li>

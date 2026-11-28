@@ -821,12 +821,28 @@
 
 /* Event partner groups */
 .eco-event-single .eco-event-partner-groups {
-	display: grid;
-	gap: 42px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 42px 28px;
 }
 
 .eco-event-single .eco-event-partner-group {
 	--eco-partner-tier-color: #d7d7da;
+	--eco-partner-cols: 6;
+	--eco-partner-gap: 14px;
+	--eco-partner-count: 1;
+	flex: 0 0 auto;
+	min-width: 0;
+	width: min(100%, calc((100% + var(--eco-partner-gap)) / var(--eco-partner-cols) * var(--eco-partner-count) - var(--eco-partner-gap)));
+}
+
+.eco-event-single .eco-event-partner-group--large {
+	--eco-partner-cols: 4;
+}
+
+.eco-event-single .eco-event-partner-group--small {
+	--eco-partner-cols: 8;
 }
 
 .eco-event-single .eco-event-partner-group__head {
@@ -837,6 +853,7 @@
 }
 
 .eco-event-single .eco-event-partner-group__line {
+	flex: 0 0 auto;
 	display: inline-block;
 	width: 30px;
 	height: 5px;
@@ -845,6 +862,8 @@
 }
 
 .eco-event-single .eco-event-partner-group__head h3 {
+	min-width: 0;
+	overflow-wrap: anywhere;
 	margin: 0;
 	/* color: var(--eco-partner-tier-color); */
 	font-size: clamp(20px, 2vw, 28px);
@@ -854,16 +873,8 @@
 
 .eco-event-single .eco-event-logo-grid {
 	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: 14px;
-}
-
-.eco-event-single .eco-event-partner-group--large .eco-event-logo-grid {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.eco-event-single .eco-event-partner-group--small .eco-event-logo-grid {
-	grid-template-columns: repeat(8, minmax(0, 1fr));
+	grid-template-columns: repeat(min(var(--eco-partner-count), var(--eco-partner-cols)), minmax(0, 1fr));
+	gap: var(--eco-partner-gap);
 }
 
 .eco-event-single .eco-event-partner-group--large .eco-event-logo {
@@ -1089,16 +1100,16 @@
 	.eco-event-single .eco-event-people-grid--speaker {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
-	.eco-event-single .eco-event-logo-grid {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+	.eco-event-single .eco-event-partner-group {
+		--eco-partner-cols: 4;
 	}
 
-	.eco-event-single .eco-event-partner-group--large .eco-event-logo-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	.eco-event-single .eco-event-partner-group--large {
+		--eco-partner-cols: 3;
 	}
 
-	.eco-event-single .eco-event-partner-group--small .eco-event-logo-grid {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+	.eco-event-single .eco-event-partner-group--small {
+		--eco-partner-cols: 5;
 	}
 
 	.eco-event-single .eco-event-location__grid--columns-3 {
@@ -1177,7 +1188,6 @@
 	.eco-event-single .eco-event-people-grid,
 	.eco-event-single .eco-event-contacts .eco-event-people-grid,
 	.eco-event-single--small .eco-event-people-grid,
-	.eco-event-single .eco-event-logo-grid,
 	.eco-event-single .eco-event-gallery {
 		grid-template-columns: 1fr;
 	}
@@ -1190,17 +1200,16 @@
 	}
 
 	.eco-event-single .eco-event-partner-groups {
+		flex-direction: column;
+		flex-wrap: nowrap;
 		gap: 32px;
 	}
 
-	.eco-event-single .eco-event-logo-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
-	}
-
-	.eco-event-single .eco-event-partner-group--large .eco-event-logo-grid,
-	.eco-event-single .eco-event-partner-group--small .eco-event-logo-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.eco-event-single .eco-event-partner-group,
+	.eco-event-single .eco-event-partner-group--large,
+	.eco-event-single .eco-event-partner-group--small {
+		--eco-partner-cols: 2;
+		--eco-partner-gap: 10px;
 	}
 	.eco-event-single .eco-event-series__grid {
 		grid-template-columns: 1fr;
