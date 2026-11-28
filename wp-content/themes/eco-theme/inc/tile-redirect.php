@@ -4,53 +4,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'template_redirect', function () {
-	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ! is_singular( 'tile' ) ) {
 		return;
 	}
 
-	$post_id = get_queried_object_id();
+	$post_id = (int) get_queried_object_id();
 
 	if ( ! $post_id ) {
 		return;
 	}
 
-	$post = get_post( $post_id );
+	$link = eco_theme_get_tile_redirect_url( $post_id );
 
-	if ( ! $post || 'tile' !== $post->post_type ) {
-		return;
+	// Also guard against alternate URLs which resolve to this same Tile.
+	if ( $link && (int) url_to_postid( $link ) !== $post_id ) {
+		wp_redirect( $link, 302, 'eco Tile Redirect' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+		exit;
 	}
 
-	$disabled = false;
-	$link     = '';
-
-	if ( function_exists( 'get_field' ) ) {
-		$disabled = (bool) get_field( 'disable_tile_page', $post_id );
-		$link     = get_field( 'link', $post_id );
-	} else {
-		$disabled = (bool) get_post_meta( $post_id, 'disable_tile_page', true );
-		$link     = get_post_meta( $post_id, 'link', true );
-	}
-
-	if ( is_array( $link ) && ! empty( $link['url'] ) ) {
-		$link = $link['url'];
-	}
-
-	$link = is_string( $link ) ? trim( $link ) : '';
-
-	if ( $link ) {
-		$scheme = wp_parse_url( $link, PHP_URL_SCHEME );
-
-		if ( in_array( strtolower( (string) $scheme ), [ 'http', 'https' ], true ) ) {
-			$current_url = get_permalink( $post_id );
-
-			if ( ! $current_url || untrailingslashit( $current_url ) !== untrailingslashit( $link ) ) {
-				wp_redirect( esc_url_raw( $link ), 302, 'eco Tile Redirect' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
-				exit;
-			}
-		}
-	}
-
-	if ( ! $disabled ) {
+	if ( ! eco_theme_is_tile_page_disabled( $post_id ) ) {
 		return;
 	}
 
