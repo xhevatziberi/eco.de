@@ -841,7 +841,7 @@ class ContentCards extends Widget_Base {
 			];
 		}
 
-		$args = self::apply_highlight_filter( $args, $settings );
+		$args = \ElementorEco\ContentCardsAjax::apply_highlight_filter( $args, $settings );
 
 		return $args;
 	}
@@ -854,112 +854,6 @@ class ContentCards extends Widget_Base {
 		$ids = array_filter( array_map( 'absint', explode( ',', $ids_string ) ) );
 
 		return array_values( array_unique( $ids ) );
-	}
-
-	private static function get_highlight_meta_clause() {
-		return [
-			'key'     => 'is_highlight',
-			'value'   => '1',
-			'compare' => '=',
-		];
-	}
-
-	private static function append_meta_query_clause( $args, $clause ) {
-		if ( empty( $clause ) || ! is_array( $clause ) ) {
-			return $args;
-		}
-
-		if ( empty( $args['meta_query'] ) || ! is_array( $args['meta_query'] ) ) {
-			$args['meta_query'] = [ $clause ];
-
-			return $args;
-		}
-
-		$meta_query = $args['meta_query'];
-
-		if ( isset( $meta_query['relation'] ) ) {
-			$meta_query[] = $clause;
-		} else {
-			$normalized_meta_query = [
-				'relation' => 'AND',
-			];
-
-			foreach ( $meta_query as $existing_clause ) {
-				if ( is_array( $existing_clause ) ) {
-					$normalized_meta_query[] = $existing_clause;
-				}
-			}
-
-			$normalized_meta_query[] = $clause;
-			$meta_query               = $normalized_meta_query;
-		}
-
-		$args['meta_query'] = $meta_query;
-
-		return $args;
-	}
-
-	private static function apply_highlight_filter( $args, $settings ) {
-		$highlight_filter = ! empty( $settings['highlight_filter'] )
-			? sanitize_key( $settings['highlight_filter'] )
-			: 'all';
-
-		if ( ! in_array( $highlight_filter, [ 'all', 'highlighted_only', 'skip_first' ], true ) ) {
-			$highlight_filter = 'all';
-		}
-
-		if ( 'all' === $highlight_filter ) {
-			return $args;
-		}
-
-		if ( 'highlighted_only' === $highlight_filter ) {
-			return self::append_meta_query_clause( $args, self::get_highlight_meta_clause() );
-		}
-
-		$first_highlight_id = self::get_first_highlight_id_for_query( $args );
-
-		if ( $first_highlight_id ) {
-			$post__not_in = ! empty( $args['post__not_in'] ) && is_array( $args['post__not_in'] )
-				? array_map( 'absint', $args['post__not_in'] )
-				: [];
-
-			$post__not_in[] = $first_highlight_id;
-
-			$args['post__not_in'] = array_values( array_unique( array_filter( $post__not_in ) ) );
-		}
-
-		return $args;
-	}
-
-	private static function get_first_highlight_id_for_query( $args ) {
-		if ( ! empty( $args['post__in'] ) && is_array( $args['post__in'] ) && in_array( 0, array_map( 'absint', $args['post__in'] ), true ) ) {
-			return 0;
-		}
-
-		$highlight_args = $args;
-
-		unset( $highlight_args['offset'] );
-		unset( $highlight_args['paged'] );
-		unset( $highlight_args['meta_key'] );
-
-		$highlight_args['posts_per_page']         = 1;
-		$highlight_args['fields']                 = 'ids';
-		$highlight_args['no_found_rows']          = true;
-		$highlight_args['ignore_sticky_posts']    = true;
-		$highlight_args['update_post_meta_cache'] = false;
-		$highlight_args['update_post_term_cache'] = false;
-		$highlight_args['orderby']                = 'date';
-		$highlight_args['order']                  = 'DESC';
-
-		$highlight_args = self::append_meta_query_clause( $highlight_args, self::get_highlight_meta_clause() );
-
-		$query = new \WP_Query( $highlight_args );
-
-		if ( empty( $query->posts ) ) {
-			return 0;
-		}
-
-		return absint( $query->posts[0] );
 	}
 
 	private static function build_tax_query_from_settings( $settings ) {
@@ -1163,21 +1057,9 @@ class ContentCards extends Widget_Base {
 		return get_post_meta( $post_id, $field, true );
 	}
 
-	private static function get_image_url( $post_id, $post_type ) {
-		// if ( $post_type === 'podcast' ) {
-		// 	$cover = self::get_field_value( 'cover_image', $post_id );
-
-		// 	if ( is_array( $cover ) && ! empty( $cover['url'] ) ) {
-		// 		return $cover['url'];
-		// 	}
-		// }
-
-		if ( $post_type === 'event' ) {
-			$big_image = self::get_field_value( 'big_image', $post_id );
-
-			if ( is_array( $big_image ) && ! empty( $big_image['url'] ) ) {
-				return $big_image['url'];
-			}
+	private static function get_image_url( $post_id, $post_type, $settings ) {
+		if ( 'event' === $post_type ) {
+			return \ElementorEco\EventImages::for_content_card( $post_id, $settings );
 		}
 
 		return get_the_post_thumbnail_url( $post_id, 'large' );
@@ -1423,7 +1305,7 @@ class ContentCards extends Widget_Base {
 			$post_type   = get_post_type( $post_id );
 			$style       = ! empty( $settings['card_style'] ) ? sanitize_key( $settings['card_style'] ) : 'default';
 			$image_ratio = ! empty( $settings['image_ratio'] ) ? sanitize_html_class( $settings['image_ratio'] ) : '16-9';
-			$image_url   = self::get_image_url( $post_id, $post_type );
+			$image_url   = self::get_image_url( $post_id, $post_type, $settings );
 			$link        = self::get_card_link( $post_id, $post_type );
 			$badge        = self::get_badge_label( $post_id, $post_type, $settings );
 			$format       = ( $settings['badge_source'] ?? 'auto' ) === 'hide' ? '' : self::get_event_format_label( $post_id, $post_type );

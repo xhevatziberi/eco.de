@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'ECO_VERSION', '2.0.11' );
+define( 'ECO_VERSION', '2.0.12' );
 
 function eco_theme_load_textdomain() {
 	load_child_theme_textdomain( 'eco-theme', get_stylesheet_directory() . '/languages' );
@@ -44,6 +44,7 @@ add_filter( 'upload_mimes', 'eco_allow_svg_uploads', 10, 2 );
 require_once get_stylesheet_directory() . '/inc/fonts.php';
 include_once( get_stylesheet_directory() . '/inc/hide-internal-elementor-templates.php' );
 require_once get_stylesheet_directory() . '/inc/admin-post-featured-image-column.php';
+require_once get_stylesheet_directory() . '/inc/tile-links.php';
 include_once( get_stylesheet_directory() . '/inc/tile-redirect.php' );
 require_once get_stylesheet_directory() . '/inc/event-taxonomies.php';
 require_once get_stylesheet_directory() . '/inc/event-helpers.php';

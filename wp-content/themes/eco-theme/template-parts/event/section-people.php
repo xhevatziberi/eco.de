@@ -16,6 +16,7 @@ $render_people = static function ( array $people, string $variant = 'speaker', i
 	<div class="eco-event-people-grid eco-event-people-grid--<?php echo esc_attr( $variant ); ?>">
 		<?php foreach ( $people as $index => $person_id ) : ?>
 			<?php
+			$name     = eco_event_get_person_name( $person_id );
 			$image    = get_the_post_thumbnail_url( $person_id, 'speaker' === $variant ? 'medium_large' : 'medium' );
 			$position = function_exists( 'get_field' ) ? get_field( 'position', $person_id ) : '';
 			$company  = function_exists( 'get_field' ) ? get_field( 'company', $person_id ) : '';
@@ -29,10 +30,10 @@ $render_people = static function ( array $people, string $variant = 'speaker', i
 				<?php echo $is_extra ? 'hidden' : ''; ?>
 			>
 				<?php if ( $image ) : ?>
-					<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( get_the_title( $person_id ) ); ?>" loading="lazy">
+					<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
 				<?php endif; ?>
 				<div class="eco-event-person__body">
-					<h3><?php echo esc_html( get_the_title( $person_id ) ); ?></h3>
+					<h3><?php echo esc_html( $name ); ?></h3>
 					<?php if ( $position || $company ) : ?>
 						<p><?php echo esc_html( trim( $position . ( $position && $company ? ', ' : '' ) . $company ) ); ?></p>
 					<?php endif; ?>

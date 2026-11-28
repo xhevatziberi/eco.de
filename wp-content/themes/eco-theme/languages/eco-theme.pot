@@ -313,3 +313,52 @@ msgstr ""
 #: event adjustments 2
 msgid "Google Map"
 msgstr ""
+
+#: inc/event-helpers.php
+msgid "Insights"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "What to expect"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Collaboration"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Our partners"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Atmosphere"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Insights into our events"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Meet our speakers"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Agenda at a glance"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Venue"
+msgstr ""
+
+#: inc/event-helpers.php
+msgctxt "Event section title"
+msgid "Location"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Good to know"
+msgstr ""
+
+#: inc/event-helpers.php
+msgid "Your contacts"
+msgstr ""

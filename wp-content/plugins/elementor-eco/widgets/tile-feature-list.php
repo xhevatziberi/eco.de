@@ -648,9 +648,15 @@ class TileFeatureList extends Widget_Base {
 				$description  = $this->get_description( $post_id );
 				$image_url    = get_the_post_thumbnail_url( $post_id, 'large' );
 				$link         = function_exists( 'get_field' ) ? get_field( 'link', $post_id ) : '';
-				$link         = $this->normalize_tile_link( $link, get_permalink( $post_id ) );
-				$accent_color = $this->get_tile_accent_color( $post_id );
-				$link_disabled = $this->is_tile_page_disabled( $post_id );
+				if ( function_exists( 'eco_theme_get_tile_destination_url' ) ) {
+					$link = eco_theme_get_tile_destination_url( $post_id );
+				} else {
+					$link = $this->is_tile_page_disabled( $post_id )
+						? ''
+						: $this->normalize_tile_link( $link, get_permalink( $post_id ) );
+				}
+				$accent_color  = $this->get_tile_accent_color( $post_id );
+				$link_disabled = empty( $link );
 
 				$image_position = $start_image_position;
 

@@ -452,11 +452,14 @@ class TileIconGrid extends Widget_Base {
 					$description = get_the_excerpt( $post_id );
 				}
 
-				$link = $tile_page_disabled ? '' : $this->normalize_tile_link( $link, get_permalink( $post_id ) );
-				$tag  = $tile_page_disabled ? 'div' : 'a';
+				$link = function_exists( 'eco_theme_get_tile_destination_url' )
+					? eco_theme_get_tile_destination_url( $post_id )
+					: ( $tile_page_disabled ? '' : $this->normalize_tile_link( $link, get_permalink( $post_id ) ) );
+				$link_disabled = empty( $link );
+				$tag = $link_disabled ? 'div' : 'a';
 				?>
-				<article class="eco-tile-icon-card<?php echo $tile_page_disabled ? ' eco-tile-icon-card--disabled' : ''; ?>">
-					<<?php echo esc_html( $tag ); ?> class="eco-tile-icon-card__link"<?php echo ! $tile_page_disabled ? ' href="' . esc_url( $link ) . '"' : ''; ?>>
+				<article class="eco-tile-icon-card<?php echo $link_disabled ? ' eco-tile-icon-card--disabled' : ''; ?>">
+					<<?php echo esc_html( $tag ); ?> class="eco-tile-icon-card__link"<?php echo ! $link_disabled ? ' href="' . esc_url( $link ) . '"' : ''; ?>>
 						<?php if ( ! empty( $icon['value'] ) ) : ?>
 							<div class="eco-tile-icon-card__icon">
 								<?php echo $this->render_icon( $icon ); ?>
@@ -473,10 +476,12 @@ class TileIconGrid extends Widget_Base {
 							</div>
 						<?php endif; ?>
 
-						<div class="eco-tile-icon-card__more">
-							<?php esc_html_e( 'Learn more', 'elementor-eco' ); ?>
-							<span aria-hidden="true">→</span>
-						</div>
+						<?php if ( ! $link_disabled ) : ?>
+							<div class="eco-tile-icon-card__more">
+								<?php esc_html_e( 'Learn more', 'elementor-eco' ); ?>
+								<span aria-hidden="true">→</span>
+							</div>
+						<?php endif; ?>
 					</<?php echo esc_html( $tag ); ?>>
 				</article>
 			<?php endwhile; ?>

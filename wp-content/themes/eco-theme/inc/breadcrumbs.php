@@ -228,15 +228,12 @@ function eco_theme_build_parent_breadcrumb_chain( $parent_id ) {
 			'text' => get_the_title( $post_id ),
 		];
 
-		$can_link = true;
+		$url = 'tile' === $post->post_type
+			? eco_theme_get_tile_destination_url( $post_id )
+			: get_permalink( $post_id );
 
-		// A disabled Tile intentionally has no public single page.
-		if ( 'tile' === $post->post_type && function_exists( 'get_field' ) ) {
-			$can_link = ! (bool) get_field( 'disable_tile_page', $post_id );
-		}
-
-		if ( $can_link ) {
-			$crumb['url'] = get_permalink( $post_id );
+		if ( $url ) {
+			$crumb['url'] = $url;
 		}
 
 		$crumbs[] = $crumb;
@@ -292,6 +289,26 @@ function eco_theme_yoast_parent_page_breadcrumbs( $links ) {
 	}
 
 	$post_type = get_post_type();
+
+	// Resolve native Tile ancestors too, without changing the current page URL.
+	$current_id = (int) get_queried_object_id();
+
+	foreach ( $links as &$link ) {
+		$tile_id = absint( $link['id'] ?? 0 );
+
+		if ( ! $tile_id || $tile_id === $current_id || 'tile' !== get_post_type( $tile_id ) ) {
+			continue;
+		}
+
+		$url = eco_theme_get_tile_destination_url( $tile_id );
+
+		if ( $url ) {
+			$link['url'] = $url;
+		} else {
+			unset( $link['url'] );
+		}
+	}
+	unset( $link );
 
 	if ( 'page' === $post_type ) {
 		$parent_id = eco_theme_get_page_breadcrumb_parent_id();

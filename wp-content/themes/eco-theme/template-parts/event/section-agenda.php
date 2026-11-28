@@ -117,7 +117,7 @@ if ( empty( $valid_days ) ) {
 												<?php if ( $speaker_image ) : ?>
 													<img src="<?php echo esc_url( $speaker_image ); ?>" alt="" loading="lazy">
 												<?php endif; ?>
-												<span><?php echo esc_html( get_the_title( $speaker_id ) ); ?></span>
+												<span><?php echo esc_html( eco_event_get_person_name( $speaker_id ) ); ?></span>
 											</span>
 										<?php endforeach; ?>
 										<?php if ( $location ) : ?>
