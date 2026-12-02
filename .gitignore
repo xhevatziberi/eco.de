@@ -64,3 +64,6 @@ wp-config.php
 # Allow eco-search plugin only
 !/wp-content/plugins/eco-search
 !/wp-content/plugins/eco-search/**
+
+!/wp-content/plugins/pretix-widget
+!/wp-content/plugins/pretix-widget/**
