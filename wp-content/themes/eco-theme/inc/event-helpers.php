@@ -929,7 +929,8 @@ function eco_event_get_elementor_content_position( $post_id = null ): string {
 		'after_registration',
 	];
 
-	$position = (string) eco_event_get_field( 'elementor_content_position', $post_id, 'after_agenda' );
+	// Keep reading the saved legacy value after the SCF field definition is removed.
+	$position = (string) get_post_meta( $post_id, 'elementor_content_position', true );
 
 	return in_array( $position, $allowed, true ) ? $position : 'after_agenda';
 }
