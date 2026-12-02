@@ -13,8 +13,8 @@ let calendar = () => {
 	const categorySelect = document.getElementById('category-select');
 	const thisMonthBtn = document.getElementById('this-month-button');
 
+	// The legacy calendar widget is not present on every Elementor page.
 	if (!calendarMonthYear || !calendarDays || !eventsDiv || !prevBtn || !nextBtn) {
-		console.error('Calendar elements not found');
 		return;
 	}
 
