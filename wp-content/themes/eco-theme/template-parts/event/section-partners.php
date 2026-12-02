@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $post_id        = get_the_ID();
 $partner_groups = eco_event_get_partner_groups( $post_id );
 $heading        = eco_event_get_section_heading( 'partners', $post_id );
+$layout         = eco_event_get_field( 'partner_groups_layout', $post_id, 'side_by_side' );
+$layout         = 'stacked' === $layout ? 'stacked' : 'side-by-side';
 
 if ( empty( $partner_groups ) ) {
 	return;
@@ -23,7 +25,7 @@ if ( empty( $partner_groups ) ) {
 			<?php endif; ?>
 		</div>
 
-		<div class="eco-event-partner-groups">
+		<div class="eco-event-partner-groups eco-event-partner-groups--<?php echo esc_attr( $layout ); ?>">
 			<?php foreach ( $partner_groups as $group ) : ?>
 				<?php
 				$group_heading = $group['heading'] ?? '';

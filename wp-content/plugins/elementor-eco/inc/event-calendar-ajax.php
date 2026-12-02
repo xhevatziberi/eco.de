@@ -12,6 +12,89 @@ class EventCalendarAjax {
 		add_action( 'wp_ajax_nopriv_eco_event_calendar_load', [ __CLASS__, 'ajax_load' ] );
 	}
 
+	/**
+	 * Event Sources are taxonomy terms, not hard-coded widget labels.
+	 * Include unused terms so a newly created source is immediately selectable.
+	 */
+	private static function get_source_terms() {
+		if ( ! taxonomy_exists( 'event-source' ) ) {
+			return [];
+		}
+
+		$terms = get_terms( [
+			'taxonomy'   => 'event-source',
+			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		] );
+
+		return is_wp_error( $terms ) ? [] : $terms;
+	}
+
+	public static function get_filter_options( $settings = [] ) {
+		$options = [
+			'all' => ! empty( $settings['filter_all_label'] ) ? $settings['filter_all_label'] : __( 'All Events', 'elementor-eco' ),
+		];
+
+		foreach ( self::get_source_terms() as $term ) {
+			$options[ 'source-' . $term->term_id ] = $term->name;
+		}
+
+		$options['past'] = ! empty( $settings['filter_past_label'] ) ? $settings['filter_past_label'] : __( 'Past Events', 'elementor-eco' );
+
+		return $options;
+	}
+
+	/**
+	 * Translate saved term IDs and accept legacy slug-based widget settings.
+	 * Unknown or deleted sources safely fall back to All Events.
+	 */
+	public static function normalize_source( $source ) {
+		if ( ! is_string( $source ) ) {
+			return 'all';
+		}
+
+		$source = sanitize_key( $source );
+
+		if ( in_array( $source, [ 'all', 'past' ], true ) ) {
+			return $source;
+		}
+
+		$terms   = self::get_source_terms();
+		$term_id = 0;
+
+		if ( preg_match( '/^source-([1-9][0-9]*)$/', $source, $matches ) ) {
+			$term_id = absint( $matches[1] );
+		} elseif ( '' !== $source ) {
+			// Compatibility with the previous eco-event / partner-event values.
+			foreach ( $terms as $term ) {
+				if ( $term->slug === $source ) {
+					$term_id = (int) $term->term_id;
+					break;
+				}
+			}
+
+			if ( ! $term_id ) {
+				$term = get_term_by( 'slug', $source, 'event-source' );
+				$term_id = $term ? (int) $term->term_id : 0;
+			}
+		}
+
+		if ( ! $term_id ) {
+			return 'all';
+		}
+
+		$term_id = absint( apply_filters( 'wpml_object_id', $term_id, 'event-source', false ) );
+
+		foreach ( $terms as $term ) {
+			if ( (int) $term->term_id === $term_id ) {
+				return 'source-' . $term_id;
+			}
+		}
+
+		return 'all';
+	}
+
 	public static function ajax_load() {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
@@ -19,24 +102,44 @@ class EventCalendarAjax {
 			wp_send_json_error( [ 'message' => __( 'Invalid request.', 'elementor-eco' ) ], 403 );
 		}
 
-		$settings = [];
-		if ( isset( $_POST['settings'] ) ) {
-			$decoded = json_decode( wp_unslash( $_POST['settings'] ), true );
-			if ( is_array( $decoded ) ) {
-				$settings = self::sanitize_settings( $decoded );
-			}
+		// Carry the front-end language into custom AJAX queries, including
+		// anonymous requests and Elementor previews.
+		$lang = isset( $_POST['wpml_lang'] ) && is_string( $_POST['wpml_lang'] )
+			? sanitize_key( wp_unslash( $_POST['wpml_lang'] ) )
+			: '';
+		$current_lang = apply_filters( 'wpml_current_language', null );
+		$switch_language = $lang && $lang !== $current_lang
+			&& apply_filters( 'wpml_language_is_active', null, $lang );
+
+		if ( $switch_language ) {
+			do_action( 'wpml_switch_language', $lang );
 		}
 
-		$year        = isset( $_POST['year'] ) ? absint( $_POST['year'] ) : (int) current_time( 'Y' );
-		$month       = isset( $_POST['month'] ) ? absint( $_POST['month'] ) : (int) current_time( 'n' );
-		$selected_day = isset( $_POST['day'] ) ? absint( $_POST['day'] ) : 0;
-		$source      = isset( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : ( $settings['default_filter'] ?? 'all' );
-		$page        = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;
+		try {
+			$settings = [];
+			if ( isset( $_POST['settings'] ) && is_string( $_POST['settings'] ) ) {
+				$decoded = json_decode( wp_unslash( $_POST['settings'] ), true );
+				if ( is_array( $decoded ) ) {
+					$settings = self::sanitize_settings( $decoded );
+				}
+			}
 
-		$year  = max( 1970, min( 2099, $year ) );
-		$month = max( 1, min( 12, $month ) );
+			$year        = isset( $_POST['year'] ) ? absint( $_POST['year'] ) : (int) current_time( 'Y' );
+			$month       = isset( $_POST['month'] ) ? absint( $_POST['month'] ) : (int) current_time( 'n' );
+			$selected_day = isset( $_POST['day'] ) ? absint( $_POST['day'] ) : 0;
+			$source      = isset( $_POST['source'] ) && is_string( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : ( $settings['default_filter'] ?? 'all' );
+			$page        = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;
 
-		$data = self::build_calendar_data( $settings, $year, $month, $selected_day, $source, $page );
+			$year  = max( 1970, min( 2099, $year ) );
+			$month = max( 1, min( 12, $month ) );
+
+			$data = self::build_calendar_data( $settings, $year, $month, $selected_day, $source, $page );
+
+		} finally {
+			if ( $switch_language ) {
+				do_action( 'wpml_switch_language', null );
+			}
+		}
 
 		wp_send_json_success( $data );
 	}
@@ -53,8 +156,6 @@ class EventCalendarAjax {
 			'empty_title'        => '',
 			'empty_text'         => '',
 			'filter_all_label'   => '',
-			'filter_eco_label'   => '',
-			'filter_partner_label' => '',
 			'filter_past_label'  => '',
 		];
 
@@ -68,10 +169,10 @@ class EventCalendarAjax {
 		$out['show_excerpt']   = $out['show_excerpt'] === 'yes' ? 'yes' : '';
 		$out['show_load_more'] = $out['show_load_more'] === 'yes' ? 'yes' : '';
 		$out['show_filter']    = $out['show_filter'] === 'yes' ? 'yes' : '';
-		$out['default_filter'] = in_array( $out['default_filter'], [ 'all', 'eco-event', 'partner-event', 'past' ], true ) ? $out['default_filter'] : 'all';
+		$out['default_filter'] = self::normalize_source( $out['default_filter'] );
 		$out['image_ratio']    = in_array( $out['image_ratio'], [ '16-9', '4-3', '3-2', '1-1' ], true ) ? $out['image_ratio'] : '16-9';
 
-		foreach ( [ 'empty_title', 'empty_text', 'filter_all_label', 'filter_eco_label', 'filter_partner_label', 'filter_past_label' ] as $text_key ) {
+		foreach ( [ 'empty_title', 'empty_text', 'filter_all_label', 'filter_past_label' ] as $text_key ) {
 			$out[ $text_key ] = sanitize_text_field( $out[ $text_key ] );
 		}
 
@@ -80,7 +181,7 @@ class EventCalendarAjax {
 
 	public static function build_calendar_data( $settings, $year, $month, $selected_day = 0, $source = 'all', $page = 1 ) {
 		$settings = self::sanitize_settings( $settings );
-		$source   = in_array( $source, [ 'all', 'eco-event', 'partner-event', 'past' ], true ) ? $source : 'all';
+		$source   = self::normalize_source( $source );
 		$page     = max( 1, absint( $page ) );
 
 		$month_start = sprintf( '%04d%02d01', $year, $month );
@@ -109,6 +210,7 @@ class EventCalendarAjax {
 			'cards_html'    => $html,
 			'has_more'      => ( $offset + $per_page ) < $total,
 			'page'          => $page,
+			'source'        => $source,
 			'total'         => $total,
 			'month_label'   => self::get_month_label( $year, $month ),
 		];
@@ -238,14 +340,18 @@ class EventCalendarAjax {
 			'no_found_rows'          => true,
 			'update_post_meta_cache' => true,
 			'update_post_term_cache' => true,
+			'suppress_filters'       => false,
 		];
 
-		if ( in_array( $source, [ 'eco-event', 'partner-event' ], true ) ) {
+		$source = self::normalize_source( $source );
+
+		if ( preg_match( '/^source-([1-9][0-9]*)$/', $source, $matches ) ) {
 			$args['tax_query'] = [
 				[
 					'taxonomy' => 'event-source',
-					'field'    => 'slug',
-					'terms'    => [ $source ],
+					'field'    => 'term_id',
+					'terms'    => [ absint( $matches[1] ) ],
+					'include_children' => false,
 				],
 			];
 		}

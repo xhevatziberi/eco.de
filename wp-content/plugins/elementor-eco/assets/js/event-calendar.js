@@ -10,6 +10,10 @@
 	}
 
 	function getAjaxUrl() {
+		if (window.ecoEventCalendar && window.ecoEventCalendar.ajaxUrl) {
+			return window.ecoEventCalendar.ajaxUrl;
+		}
+
 		if (window.elementorEcoEventCalendar && window.elementorEcoEventCalendar.ajaxUrl) {
 			return window.elementorEcoEventCalendar.ajaxUrl;
 		}
@@ -68,6 +72,8 @@
 		}
 
 		root.classList.add('is-loading');
+		var select = root.querySelector('.eco-event-calendar__filter-select');
+		if (select) select.disabled = true;
 
 		fetch(getAjaxUrl(), {
 			method: 'POST',
@@ -83,6 +89,7 @@
 				month: month,
 				day: day,
 				source: source,
+				wpml_lang: root.getAttribute('data-lang') || '',
 				page: page
 			})
 		})
@@ -117,14 +124,20 @@
 				root.setAttribute('data-year', year);
 				root.setAttribute('data-month', month);
 				root.setAttribute('data-day', day);
+				source = json.data.source || source;
 				root.setAttribute('data-source', source);
 				root.setAttribute('data-page', page);
+				if (select) select.value = source;
 			})
 			.catch(function (error) {
 				console.error('eco Event Calendar:', error);
 			})
 			.finally(function () {
 				root.classList.remove('is-loading');
+				if (select) {
+					select.value = root.getAttribute('data-source') || 'all';
+					select.disabled = false;
+				}
 			});
 	}
 

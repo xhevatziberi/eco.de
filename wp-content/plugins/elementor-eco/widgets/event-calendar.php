@@ -61,12 +61,7 @@ class EventCalendar extends Widget_Base {
 				'label'   => __( 'Default Filter', 'elementor-eco' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'all',
-				'options' => [
-					'all'           => __( 'All Events', 'elementor-eco' ),
-					'eco-event'     => __( 'eco Events', 'elementor-eco' ),
-					'partner-event' => __( 'Partnerevents', 'elementor-eco' ),
-					'past'          => __( 'Past Events', 'elementor-eco' ),
-				],
+				'options' => \ElementorEco\EventCalendarAjax::get_filter_options(),
 			]
 		);
 
@@ -158,8 +153,6 @@ class EventCalendar extends Widget_Base {
 
 		$this->add_control( 'filter_placeholder', [ 'label' => __( 'Filter Placeholder', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Filter', 'elementor-eco' ) ] );
 		$this->add_control( 'filter_all_label', [ 'label' => __( 'All Events Label', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Alle Veranstaltungen', 'elementor-eco' ) ] );
-		$this->add_control( 'filter_eco_label', [ 'label' => __( 'eco Events Label', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'eco Events', 'elementor-eco' ) ] );
-		$this->add_control( 'filter_partner_label', [ 'label' => __( 'Partnerevents Label', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Partnerevents', 'elementor-eco' ) ] );
 		$this->add_control( 'filter_past_label', [ 'label' => __( 'Past Events Label', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Vergangene Veranstaltungen', 'elementor-eco' ) ] );
 		$this->add_control( 'load_more_label', [ 'label' => __( 'Load More Label', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Weitere Veranstaltungen laden', 'elementor-eco' ) ] );
 		$this->add_control( 'empty_title', [ 'label' => __( 'Empty Title', 'elementor-eco' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Keine Veranstaltungen gefunden', 'elementor-eco' ) ] );
@@ -309,11 +302,13 @@ class EventCalendar extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$year     = (int) current_time( 'Y' );
 		$month    = (int) current_time( 'n' );
-		$source   = $settings['default_filter'] ?? 'all';
-		$data     = \ElementorEco\EventCalendarAjax::build_calendar_data( $settings, $year, $month, 0, $source, 1 );
 		$ajax_settings = \ElementorEco\EventCalendarAjax::sanitize_settings( $settings );
+		$source   = $ajax_settings['default_filter'];
+		$data     = \ElementorEco\EventCalendarAjax::build_calendar_data( $settings, $year, $month, 0, $source, 1 );
+		$language = apply_filters( 'wpml_current_language', null );
+		$filter_options = \ElementorEco\EventCalendarAjax::get_filter_options( $ajax_settings );
 		?>
-		<div class="eco-event-calendar" data-year="<?php echo esc_attr( $year ); ?>" data-month="<?php echo esc_attr( $month ); ?>" data-day="0" data-source="<?php echo esc_attr( $source ); ?>" data-page="1" data-nonce="<?php echo esc_attr( wp_create_nonce( 'eco_event_calendar' ) ); ?>" data-settings="<?php echo esc_attr( wp_json_encode( $ajax_settings ) ); ?>">
+		<div class="eco-event-calendar" data-year="<?php echo esc_attr( $year ); ?>" data-month="<?php echo esc_attr( $month ); ?>" data-day="0" data-source="<?php echo esc_attr( $source ); ?>" data-lang="<?php echo esc_attr( $language ?: '' ); ?>" data-page="1" data-nonce="<?php echo esc_attr( wp_create_nonce( 'eco_event_calendar' ) ); ?>" data-settings="<?php echo esc_attr( wp_json_encode( $ajax_settings ) ); ?>">
 			<div class="eco-event-calendar__header">
 				<?php if ( ! empty( $settings['title'] ) ) : ?>
 					<h2 class="eco-event-calendar__title"><?php echo esc_html( $settings['title'] ); ?></h2>
@@ -322,11 +317,10 @@ class EventCalendar extends Widget_Base {
 				<?php if ( ! empty( $settings['show_filter'] ) && $settings['show_filter'] === 'yes' ) : ?>
 					<div class="eco-event-calendar__filter">
 						<select class="eco-event-calendar__filter-select" aria-label="<?php esc_attr_e( 'Filter events', 'elementor-eco' ); ?>">
-							<option value="" disabled selected><?php echo esc_html( $settings['filter_placeholder'] ?? __( 'Filter', 'elementor-eco' ) ); ?></option>
-							<option value="all" <?php selected( $source, 'all' ); ?>><?php echo esc_html( $settings['filter_all_label'] ?? __( 'Alle Veranstaltungen', 'elementor-eco' ) ); ?></option>
-							<option value="eco-event" <?php selected( $source, 'eco-event' ); ?>><?php echo esc_html( $settings['filter_eco_label'] ?? __( 'eco Events', 'elementor-eco' ) ); ?></option>
-							<option value="partner-event" <?php selected( $source, 'partner-event' ); ?>><?php echo esc_html( $settings['filter_partner_label'] ?? __( 'Partnerevents', 'elementor-eco' ) ); ?></option>
-							<option value="past" <?php selected( $source, 'past' ); ?>><?php echo esc_html( $settings['filter_past_label'] ?? __( 'Vergangene Veranstaltungen', 'elementor-eco' ) ); ?></option>
+							<option value="" disabled><?php echo esc_html( $settings['filter_placeholder'] ?? __( 'Filter', 'elementor-eco' ) ); ?></option>
+							<?php foreach ( $filter_options as $value => $label ) : ?>
+								<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $source, $value ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
 						</select>
 					</div>
 				<?php endif; ?>
