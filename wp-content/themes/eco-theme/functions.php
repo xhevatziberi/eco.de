@@ -46,6 +46,7 @@ include_once( get_stylesheet_directory() . '/inc/hide-internal-elementor-templat
 require_once get_stylesheet_directory() . '/inc/admin-post-featured-image-column.php';
 require_once get_stylesheet_directory() . '/inc/tile-links.php';
 include_once( get_stylesheet_directory() . '/inc/tile-redirect.php' );
+require_once get_stylesheet_directory() . '/inc/download-legacy-redirect.php';
 require_once get_stylesheet_directory() . '/inc/event-taxonomies.php';
 require_once get_stylesheet_directory() . '/inc/event-helpers.php';
 require_once get_stylesheet_directory() . '/inc/event-section-order.php';
