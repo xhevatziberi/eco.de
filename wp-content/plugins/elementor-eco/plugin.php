@@ -177,6 +177,7 @@ class Plugin {
 		wp_register_style( 'eco-benefit-card-style', plugins_url( '/assets/css/benefit-card.css', __FILE__ ), [], $version );
 
 		wp_register_style( 'eco-logo-gallery-style', plugins_url( '/assets/css/logo-gallery.css', __FILE__ ), [], $version );
+		wp_register_style( 'eco-event-impressions-style', plugins_url( '/assets/css/event-impressions.css', __FILE__ ), [], $version );
 
 		wp_register_style( 'eco-header-actions-style', plugins_url( '/assets/css/header-actions.css', __FILE__ ), [], $version );
 		wp_register_style( 'eco-language-switcher-style', plugins_url( '/assets/css/language-switcher.css', __FILE__ ), [], $version );
@@ -216,6 +217,7 @@ class Plugin {
 		require_once( __DIR__ . '/widgets/testimonial-showcase.php' );
 		require_once( __DIR__ . '/widgets/benefit-card.php' );
 		require_once( __DIR__ . '/widgets/logo-gallery.php' );
+		require_once( __DIR__ . '/widgets/event-impressions.php' );
 		require_once( __DIR__ . '/widgets/acf-wpforms.php' );
 		require_once( __DIR__ . '/widgets/language-switcher.php' );
 		require_once( __DIR__ . '/widgets/header-icon-trigger.php' );
@@ -258,6 +260,7 @@ class Plugin {
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\TestimonialShowcase() );
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\BenefitCard() );
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\LogoGallery() );
+		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\EventImpressions() );
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\AcfWpforms() );
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\LanguageSwitcher() );
 		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Widgets\HeaderIconTrigger() );

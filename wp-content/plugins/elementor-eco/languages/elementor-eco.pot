@@ -342,6 +342,7 @@ msgstr ""
 msgid "Kompetenzgruppen"
 msgstr ""
 
+#: widgets/event-impressions.php:176
 #: widgets/benefit-card.php:88 widgets/common/address.php:59
 #: widgets/common/address.php:61 widgets/common/address.php:73
 #: widgets/content-cards.php:144 widgets/downloads.php:62
@@ -402,6 +403,7 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
+#: widgets/event-impressions.php:278 widgets/event-impressions.php:345
 #: widgets/benefit-card.php:191 widgets/events.php:98
 #: widgets/featured-slider-v2.php:385 widgets/logo-gallery.php:289
 #: widgets/member-carousel.php:274 widgets/partner-logos.php:195
@@ -484,6 +486,7 @@ msgstr ""
 msgid "Label Bottom Spacing"
 msgstr ""
 
+#: widgets/event-impressions.php:316
 #: widgets/benefit-card.php:456 widgets/content-cards.php:562
 #: widgets/featured-slider.php:342 widgets/number-box.php:120
 #: widgets/tile-feature-list.php:269
@@ -807,6 +810,7 @@ msgstr ""
 msgid "Enable Load More"
 msgstr ""
 
+#: widgets/event-impressions.php:220
 #: widgets/content-cards.php:419 widgets/downloads.php:83
 #: widgets/featured-slider-v2.php:236 widgets/featured-slider.php:123
 msgid "Button Text"
@@ -816,6 +820,7 @@ msgstr ""
 msgid "Weitere laden"
 msgstr ""
 
+#: widgets/event-impressions.php:241
 #: widgets/content-cards.php:441 widgets/event-calendar.php:193
 #: widgets/eyebrow-heading.php:181 widgets/featured-slider.php:218
 #: widgets/logo-grid.php:178 widgets/number-box.php:144
@@ -864,6 +869,7 @@ msgstr ""
 msgid "Meta Color"
 msgstr ""
 
+#: widgets/event-impressions.php:327
 #: widgets/content-cards.php:599 widgets/number-box.php:198
 #: widgets/tile-feature-list.php:382
 msgid "Title Typography"
@@ -877,6 +883,7 @@ msgstr ""
 msgid "Load More Button"
 msgstr ""
 
+#: widgets/event-impressions.php:355
 #: widgets/content-cards.php:629 widgets/event-calendar.php:224
 #: widgets/featured-slider-v2.php:408 widgets/featured-slider.php:354
 #: widgets/language-switcher.php:358 widgets/number-box.php:132
@@ -1217,6 +1224,7 @@ msgstr ""
 msgid "Für diesen Zeitraum sind aktuell keine Veranstaltungen verfügbar."
 msgstr ""
 
+#: widgets/event-impressions.php:117
 #: widgets/event-calendar.php:173 widgets/featured-slider-v2.php:285
 #: widgets/featured-slider.php:174 widgets/logo-gallery.php:136
 #: widgets/logo-grid.php:95 widgets/partner-logos.php:106
@@ -1729,14 +1737,17 @@ msgstr ""
 msgid "Eine Studie von"
 msgstr ""
 
+#: widgets/event-impressions.php:47
 #: widgets/logo-gallery.php:72
 msgid "Images"
 msgstr ""
 
+#: widgets/event-impressions.php:55
 #: widgets/logo-gallery.php:80
 msgid "Image Source"
 msgstr ""
 
+#: widgets/event-impressions.php:59
 #: widgets/logo-gallery.php:84
 msgid "Elementor Gallery"
 msgstr ""
@@ -1745,6 +1756,7 @@ msgstr ""
 msgid "ACF Gallery Field"
 msgstr ""
 
+#: widgets/event-impressions.php:69
 #: widgets/logo-gallery.php:93
 msgid "Choose Images"
 msgstr ""
@@ -1759,6 +1771,7 @@ msgid ""
 "current post used by the Elementor template."
 msgstr ""
 
+#: widgets/event-impressions.php:103
 #: widgets/logo-gallery.php:118
 msgid "WordPress Image Size"
 msgstr ""
@@ -1771,14 +1784,17 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
+#: widgets/event-impressions.php:107
 #: widgets/logo-gallery.php:124
 msgid "Medium Large"
 msgstr ""
 
+#: widgets/event-impressions.php:108
 #: widgets/logo-gallery.php:125
 msgid "Large"
 msgstr ""
 
+#: widgets/event-impressions.php:109
 #: widgets/logo-gallery.php:126
 msgid "Full"
 msgstr ""
@@ -2424,4 +2440,116 @@ msgstr ""
 
 #: widgets/event-calendar.php
 msgid "Partnerevents Label"
+msgstr ""
+
+#: widgets/event-impressions.php:23
+msgid "Event Impressions"
+msgstr ""
+
+#: widgets/event-impressions.php:60
+msgid "Current Event"
+msgstr ""
+
+#: widgets/event-impressions.php:61
+msgid "Selected Event"
+msgstr ""
+
+#: widgets/event-impressions.php:79
+msgid "Select Event"
+msgstr ""
+
+#: widgets/event-impressions.php:91
+msgid "Maximum Images"
+msgstr ""
+
+#: widgets/event-impressions.php:96
+msgid "Use 0 to display all selected images."
+msgstr ""
+
+#: widgets/event-impressions.php:121
+msgid "Event Mosaic"
+msgstr ""
+
+#: widgets/event-impressions.php:122
+msgid "Uniform Grid"
+msgstr ""
+
+#: widgets/event-impressions.php:132 widgets/event-impressions.php:289
+msgid "Heading"
+msgstr ""
+
+#: widgets/event-impressions.php:140
+msgid "Show Heading"
+msgstr ""
+
+#: widgets/event-impressions.php:150
+msgid "Heading Source"
+msgstr ""
+
+#: widgets/event-impressions.php:154
+msgid "Default / Event Heading"
+msgstr ""
+
+#: widgets/event-impressions.php:155
+msgid "Custom Heading"
+msgstr ""
+
+#: widgets/event-impressions.php:157
+msgid "Use the event heading automatically or enter your own heading."
+msgstr ""
+
+#: widgets/event-impressions.php:165
+msgid "Eyebrow"
+msgstr ""
+
+#: widgets/event-impressions.php:167 widgets/event-impressions.php:453
+msgid "Atmosphere"
+msgstr ""
+
+#: widgets/event-impressions.php:178 widgets/event-impressions.php:454
+msgid "Insights into our events"
+msgstr ""
+
+#: widgets/event-impressions.php:189 widgets/event-impressions.php:337
+msgid "Album Button"
+msgstr ""
+
+#: widgets/event-impressions.php:197
+msgid "Show Album Button"
+msgstr ""
+
+#: widgets/event-impressions.php:201
+msgid "For event sources, the album link and label are read from the event."
+msgstr ""
+
+#: widgets/event-impressions.php:208
+msgid "Album URL"
+msgstr ""
+
+#: widgets/event-impressions.php:222 widgets/event-impressions.php:522
+msgid "View Flickr album"
+msgstr ""
+
+#: widgets/event-impressions.php:233
+msgid "Gallery"
+msgstr ""
+
+#: widgets/event-impressions.php:253
+msgid "Row Height (Desktop / Tablet)"
+msgstr ""
+
+#: widgets/event-impressions.php:266
+msgid "Image Border Radius"
+msgstr ""
+
+#: widgets/event-impressions.php:297
+msgid "Eyebrow Color"
+msgstr ""
+
+#: widgets/event-impressions.php:308
+msgid "Eyebrow Typography"
+msgstr ""
+
+#: widgets/event-impressions.php:659
+msgid "Add images or choose an event with impressions."
 msgstr ""
