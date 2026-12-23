@@ -103,8 +103,39 @@ try {
 	update_field( 'field_eco_event_87', 'Translated fixture heading', $other_event );
 
 	$widget = $make_widget( [] );
-	$controls = $widget->get_controls();
-	$check( isset( $controls['image_source']['options']['manual'], $controls['image_source']['options']['current'], $controls['image_source']['options']['selected'] ), 'Widget registers all three image sources.' );
+	$source_control = $widget->get_controls( 'image_source' );
+	$editor_source_control = $source_control;
+
+	// Elementor 4.x omits editor-only metadata, including select options, in
+	// optimized frontend/WP-CLI control stacks. Inspect a fresh isolated stack
+	// with full controls, then restore the frontend mode before rendering tests.
+	$performance = '\Elementor\Core\Frontend\Performance';
+	if ( ! isset( $source_control['options'] ) && class_exists( $performance ) && property_exists( $performance, 'is_frontend' ) && $performance::should_optimize_controls() ) {
+		$frontend_flag = new ReflectionProperty( $performance, 'is_frontend' );
+		$frontend_flag->setAccessible( true );
+		$previous_mode = $frontend_flag->getValue();
+		$manager = \Elementor\Plugin::instance()->controls_manager;
+		$probe = new class extends \ElementorEco\Widgets\EventImpressions {
+			public function get_unique_name() {
+				return parent::get_unique_name() . '-regression-control-probe';
+			}
+		};
+		try {
+			$frontend_flag->setValue( null, false );
+			$stack = $probe->get_stack( false );
+			$editor_source_control = $stack['controls']['image_source'] ?? [];
+		} finally {
+			$manager->delete_stack( $probe );
+			$frontend_flag->setValue( null, $previous_mode );
+		}
+	}
+
+	$check(
+		\Elementor\Controls_Manager::SELECT === ( $source_control['type'] ?? '' )
+		&& 'manual' === ( $source_control['default'] ?? '' )
+		&& isset( $editor_source_control['options']['manual'], $editor_source_control['options']['current'], $editor_source_control['options']['selected'] ),
+		'Widget registers all three image sources.'
+	);
 	if ( ! wp_style_is( 'eco-event-impressions-style', 'registered' ) ) {
 		// The frontend registration action is not fired automatically by WP-CLI.
 		\ElementorEco\Plugin::instance()->widget_scripts();
