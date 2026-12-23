@@ -18,6 +18,7 @@ class Members_Ajax {
 	const INITIAL_LIMIT       = 8;
 	const CACHE_EXPIRATION    = DAY_IN_SECONDS;
 	const CACHE_VERSION_OPTION = 'eco_members_cache_version';
+	const CACHE_SCHEMA_VERSION = '2';
 
 	/**
 	 * Register hooks.
@@ -36,6 +37,11 @@ class Members_Ajax {
 		add_action( 'before_delete_post', [ __CLASS__, 'invalidate_cache_for_post' ] );
 		add_action( 'trashed_post', [ __CLASS__, 'invalidate_cache_for_post' ] );
 		add_action( 'untrashed_post', [ __CLASS__, 'invalidate_cache_for_post' ] );
+		add_action( 'added_term_relationship', [ __CLASS__, 'invalidate_cache_for_category_relationship' ], 10, 3 );
+		add_action( 'deleted_term_relationships', [ __CLASS__, 'invalidate_cache_for_category_relationship' ], 10, 3 );
+		add_action( 'created_member-category', [ __CLASS__, 'invalidate_cache' ], 10, 0 );
+		add_action( 'edited_member-category', [ __CLASS__, 'invalidate_cache' ], 10, 0 );
+		add_action( 'delete_member-category', [ __CLASS__, 'invalidate_cache' ], 10, 0 );
 	}
 
 	/**
@@ -55,7 +61,7 @@ class Members_Ajax {
 			);
 		}
 
-		return sanitize_key( (string) $version );
+		return self::CACHE_SCHEMA_VERSION . '_' . sanitize_key( (string) $version );
 	}
 
 	/**
@@ -110,6 +116,15 @@ class Members_Ajax {
 	}
 
 	/**
+	 * Direct category changes also affect the cached directory and alphabet.
+	 */
+	public static function invalidate_cache_for_category_relationship( $object_id, $term_taxonomy_ids, $taxonomy ) {
+		if ( Member_Query::TAXONOMY === $taxonomy && 'member' === get_post_type( $object_id ) ) {
+			self::invalidate_cache();
+		}
+	}
+
+	/**
 	 * Return available member initials.
 	 *
 	 * The result is cached because it rarely changes.
@@ -132,23 +147,29 @@ class Members_Ajax {
 		}
 
 		/*
-		 * Query only the first character of published member titles.
-		 * This is far lighter than loading all posts, logos and ACF fields.
+		 * Select only IDs using the same taxonomy and WPML-aware query as
+		 * the member cards. The cached alphabet never loads post metadata.
 		 */
-		$characters = $wpdb->get_col(
-			$wpdb->prepare(
-				"
-				SELECT DISTINCT UPPER(LEFT(post_title, 1))
+		$query = new \WP_Query( Member_Query::restrict_to_members( [
+			'post_type'              => 'member',
+			'post_status'            => 'publish',
+			'posts_per_page'         => -1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		] ) );
+		$ids = array_map( 'absint', $query->posts );
+		$characters = [];
+
+		if ( $ids ) {
+			$id_list = implode( ',', $ids );
+			$characters = $wpdb->get_col(
+				"SELECT DISTINCT UPPER(LEFT(post_title, 1))
 				FROM {$wpdb->posts}
-				WHERE post_type = %s
-				AND post_status = %s
-				AND post_title <> ''
-				ORDER BY post_title ASC
-				",
-				'member',
-				'publish'
-			)
-		);
+				WHERE ID IN ({$id_list}) AND post_title <> ''"
+			);
+		}
 
 		$letters     = [];
 		$has_other   = false;
@@ -224,7 +245,8 @@ class Members_Ajax {
 		if (
 			! $member_id ||
 			'member' !== get_post_type( $member_id ) ||
-			'publish' !== get_post_status( $member_id )
+			'publish' !== get_post_status( $member_id ) ||
+			! Member_Query::is_member( $member_id )
 		) {
 			wp_send_json_error(
 				[
@@ -306,7 +328,7 @@ class Members_Ajax {
 
 		add_filter( 'posts_where', $where_filter, 10, 2 );
 
-		$query = new \WP_Query(
+		$query = new \WP_Query( Member_Query::restrict_to_members(
 			[
 				'post_type'              => 'member',
 				'post_status'            => 'publish',
@@ -319,7 +341,7 @@ class Members_Ajax {
 				'ignore_sticky_posts'    => true,
 				'no_found_rows'          => $load_all,
 			]
-		);
+		) );
 
 		remove_filter( 'posts_where', $where_filter, 10 );
 

@@ -527,6 +527,10 @@ class MemberCarousel extends Widget_Base {
 			$args['order']   = $order;
 		}
 
+		if ( ! \ElementorEco\Member_Query::selects_partners( $categories ) ) {
+			$args = \ElementorEco\Member_Query::restrict_to_members( $args );
+		}
+
 		$query   = new \WP_Query( $args );
 		$members = [];
 

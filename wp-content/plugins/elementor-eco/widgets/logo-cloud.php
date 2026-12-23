@@ -41,7 +41,7 @@ class LogoCloud extends Widget_Base {
 			'post_status' => 'publish',
 			'posts_per_page' => 64, // Limit to 64 logos
 		];
-		$query = new \WP_Query($args);
+		$query = new \WP_Query( \ElementorEco\Member_Query::restrict_to_members( $args ) );
 
 		$logos = [];
 
