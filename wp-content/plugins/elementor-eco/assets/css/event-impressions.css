@@ -1,0 +1,179 @@
+/* Standalone version of the eco event gallery, without the event page wrapper. */
+.eco-event-impressions {
+	--eco-impressions-gap: 14px;
+	--eco-impressions-row-height: 160px;
+	--eco-impressions-radius: 8px;
+	--eco-impressions-button-bg: #c2cf00;
+	--eco-impressions-button-color: #111111;
+	width: 100%;
+	color: #1d1d1f;
+}
+
+.eco-event-impressions,
+.eco-event-impressions *,
+.eco-event-impressions *::before,
+.eco-event-impressions *::after {
+	box-sizing: border-box;
+}
+
+.eco-event-impressions .eco-event-impressions__heading {
+	margin-bottom: 26px;
+}
+
+.eco-event-impressions .eco-event-impressions__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 9px;
+	color: #c2cf00;
+	font-size: 11px;
+	font-weight: 850;
+	letter-spacing: 0.12em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.eco-event-impressions .eco-event-impressions__eyebrow::after {
+	content: "";
+	display: inline-block;
+	width: 18px;
+	height: 2px;
+	background: currentColor;
+}
+
+.eco-event-impressions .eco-event-impressions__title {
+	margin: 0;
+	color: #1d1d1f;
+	font-family: inherit;
+	font-size: clamp(24px, 2.2vw, 34px);
+	font-weight: 850;
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+}
+
+.eco-event-impressions .eco-event-impressions__gallery {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: var(--eco-impressions-row-height);
+	gap: var(--eco-impressions-gap);
+	width: 100%;
+}
+
+.eco-event-impressions--mosaic .eco-event-impressions__gallery {
+	grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+}
+
+.eco-event-impressions .eco-event-impressions__gallery .eco-event-impressions__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	border-radius: var(--eco-impressions-radius);
+	object-fit: cover;
+}
+
+.eco-event-impressions--mosaic .eco-event-impressions__gallery .eco-event-impressions__image:first-child {
+	grid-row: span 2;
+}
+
+/* A single image or pair should use all of the available space. */
+.eco-event-impressions .eco-event-impressions__gallery[data-image-count="1"] {
+	grid-template-columns: minmax(0, 1fr);
+	grid-auto-rows: calc(var(--eco-impressions-row-height) * 2 + var(--eco-impressions-gap));
+}
+
+.eco-event-impressions .eco-event-impressions__gallery[data-image-count="2"] {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.eco-event-impressions .eco-event-impressions__gallery[data-image-count="1"] .eco-event-impressions__image:first-child,
+.eco-event-impressions .eco-event-impressions__gallery[data-image-count="2"] .eco-event-impressions__image:first-child {
+	grid-row: auto;
+}
+
+.eco-event-impressions .eco-event-impressions__actions {
+	display: flex;
+	margin-top: 24px;
+}
+
+.eco-event-impressions .eco-event-impressions__actions:first-child {
+	margin-top: 0;
+}
+
+.eco-event-impressions .eco-event-impressions__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	padding: 13px 22px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: var(--eco-impressions-button-bg);
+	color: var(--eco-impressions-button-color);
+	font-size: 14px;
+	font-weight: 850;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.eco-event-impressions .eco-event-impressions__button:hover,
+.eco-event-impressions .eco-event-impressions__button:focus-visible {
+	background: color-mix(in srgb, var(--eco-impressions-button-bg) 90%, #fff);
+	color: var(--eco-impressions-button-color);
+	text-decoration: none;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.eco-event-impressions .eco-event-impressions__button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.eco-event-impressions .eco-event-impressions__arrow {
+	flex: 0 0 auto;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.eco-event-impressions__empty {
+	padding: 20px;
+	border: 1px dashed #b5b5b5;
+	text-align: center;
+	color: #6f6f76;
+}
+
+@media (max-width: 1024px) {
+	.eco-event-impressions .eco-event-impressions__gallery {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.eco-event-impressions .eco-event-impressions__gallery,
+	.eco-event-impressions .eco-event-impressions__gallery[data-image-count] {
+		grid-template-columns: minmax(0, 1fr);
+		grid-auto-rows: auto;
+	}
+
+	.eco-event-impressions .eco-event-impressions__gallery .eco-event-impressions__image,
+	.eco-event-impressions--mosaic .eco-event-impressions__gallery .eco-event-impressions__image:first-child {
+		grid-row: auto;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.eco-event-impressions .eco-event-impressions__button {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eco-event-impressions .eco-event-impressions__button {
+		transition: none;
+		transform: none;
+	}
+}
