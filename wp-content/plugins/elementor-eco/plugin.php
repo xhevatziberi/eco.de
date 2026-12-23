@@ -306,6 +306,7 @@ class Plugin {
 	 * @access public
 	 */
 	public function __construct() {
+		require_once __DIR__ . '/inc/member-query.php';
 		require_once __DIR__ . '/inc/members-ajax.php';
 		
 		require_once __DIR__ . '/inc/event-images.php';

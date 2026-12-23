@@ -395,7 +395,7 @@ class LogoGrid extends Widget_Base {
 			$args['order'] = ! empty( $settings['order'] ) && $settings['order'] === 'DESC' ? 'DESC' : 'ASC';
 		}
 
-		$query = new \WP_Query( $args );
+		$query = new \WP_Query( \ElementorEco\Member_Query::restrict_to_members( $args ) );
 		$logos = [];
 
 		if ( $query->have_posts() ) {

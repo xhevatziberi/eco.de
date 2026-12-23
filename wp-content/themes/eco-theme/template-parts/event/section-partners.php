@@ -6,8 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 $post_id        = get_the_ID();
 $partner_groups = eco_event_get_partner_groups( $post_id );
 $heading        = eco_event_get_section_heading( 'partners', $post_id );
-$layout         = eco_event_get_field( 'partner_groups_layout', $post_id, 'side_by_side' );
-$layout         = 'stacked' === $layout ? 'stacked' : 'side-by-side';
+// Only an explicitly saved side-by-side choice overrides the stacked default.
+$layout         = get_post_meta( $post_id, 'partner_groups_layout', true );
+$layout         = 'side_by_side' === $layout ? 'side-by-side' : 'stacked';
 
 if ( empty( $partner_groups ) ) {
 	return;
