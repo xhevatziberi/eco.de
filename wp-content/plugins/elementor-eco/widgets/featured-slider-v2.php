@@ -37,11 +37,83 @@ class FeaturedSliderV2 extends Widget_Base {
 		return [ 'eco-featured-slider-v2-script' ];
 	}
 
+	/**
+	 * Use identical content fields for the legacy first hero and new slides.
+	 * New slides start empty; existing top-level defaults and keys are unchanged.
+	 */
+	private function register_hero_fields( $controls, $additional = false ) {
+		$fields = [
+			'hero_kicker' => [
+				'label'       => __( 'Kicker', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Seit 1995 gestalten wir das Internet', 'elementor-eco' ),
+				'label_block' => true,
+			],
+			'hero_title' => [
+				'label'       => __( 'Title', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => __( 'Die Stimme der Internetwirtschaft', 'elementor-eco' ),
+				'rows'        => 2,
+			],
+			'hero_lead' => [
+				'label'       => __( 'Lead Text', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => __( 'Mit rund 1.000 Mitgliedsunternehmen aus über 70 Ländern ist eco der führende Verband der Internetwirtschaft in Europa.', 'elementor-eco' ),
+				'rows'        => 3,
+			],
+			'hero_text' => [
+				'label'       => __( 'Text', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => __( 'Wir fördern neue Technologien, Infrastrukturen und Märkte – und setzen uns für ein freies, sicheres und leistungsstarkes Internet ein.', 'elementor-eco' ),
+				'rows'        => 4,
+			],
+			'hero_primary_text' => [
+				'label'       => __( 'Primary Button Text', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Mitglied werden', 'elementor-eco' ),
+			],
+			'hero_primary_link' => [
+				'label'       => __( 'Primary Button Link', 'elementor-eco' ),
+				'type'        => Controls_Manager::URL,
+				'placeholder' => 'https://...',
+			],
+			'hero_secondary_text' => [
+				'label'       => __( 'Secondary Button Text', 'elementor-eco' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Mehr erfahren', 'elementor-eco' ),
+			],
+			'hero_secondary_link' => [
+				'label'       => __( 'Secondary Button Link', 'elementor-eco' ),
+				'type'        => Controls_Manager::URL,
+				'placeholder' => 'https://...',
+			],
+			'hero_image' => [
+				'label'     => __( 'Image', 'elementor-eco' ),
+				'type'      => Controls_Manager::MEDIA,
+			],
+		];
+
+		foreach ( $fields as $name => $field ) {
+			if ( $additional ) {
+				if ( Controls_Manager::MEDIA === $field['type'] ) {
+					$field['default'] = [ 'url' => '', 'id' => '' ];
+				} elseif ( Controls_Manager::URL === $field['type'] ) {
+					$field['default'] = [ 'url' => '' ];
+				} else {
+					$field['default'] = '';
+				}
+			} else {
+				$field['condition'] = [ 'show_hero_slide' => 'yes' ];
+			}
+			$controls->add_control( $name, $field );
+		}
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'hero_section',
 			[
-				'label' => __( 'Hero Slide', 'elementor-eco' ),
+				'label' => __( 'Hero Slides', 'elementor-eco' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -49,103 +121,28 @@ class FeaturedSliderV2 extends Widget_Base {
 		$this->add_control(
 			'show_hero_slide',
 			[
-				'label'        => __( 'Show Hero Slide', 'elementor-eco' ),
+				'label'        => __( 'Show Hero Slides', 'elementor-eco' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
 		);
 
-		$this->add_control(
-			'hero_kicker',
-			[
-				'label'       => __( 'Kicker', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Seit 1995 gestalten wir das Internet', 'elementor-eco' ),
-				'label_block' => true,
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
+		$this->register_hero_fields( $this );
+
+		$hero_repeater = new Repeater();
+		$this->register_hero_fields( $hero_repeater, true );
 
 		$this->add_control(
-			'hero_title',
+			'additional_hero_slides',
 			[
-				'label'       => __( 'Title', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => __( 'Die Stimme der Internetwirtschaft', 'elementor-eco' ),
-				'rows'        => 2,
+				'label'       => __( 'Additional Hero Slides', 'elementor-eco' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $hero_repeater->get_controls(),
+				'title_field' => '{{{ hero_title }}}',
+				'default'     => [],
+				'description' => __( 'Add more full-width hero slides after the first hero and before the card slides.', 'elementor-eco' ),
 				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_lead',
-			[
-				'label'       => __( 'Lead Text', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => __( 'Mit rund 1.000 Mitgliedsunternehmen aus über 70 Ländern ist eco der führende Verband der Internetwirtschaft in Europa.', 'elementor-eco' ),
-				'rows'        => 3,
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_text',
-			[
-				'label'       => __( 'Text', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => __( 'Wir fördern neue Technologien, Infrastrukturen und Märkte – und setzen uns für ein freies, sicheres und leistungsstarkes Internet ein.', 'elementor-eco' ),
-				'rows'        => 4,
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_primary_text',
-			[
-				'label'       => __( 'Primary Button Text', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Mitglied werden', 'elementor-eco' ),
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_primary_link',
-			[
-				'label'       => __( 'Primary Button Link', 'elementor-eco' ),
-				'type'        => Controls_Manager::URL,
-				'placeholder' => 'https://...',
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_secondary_text',
-			[
-				'label'       => __( 'Secondary Button Text', 'elementor-eco' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Mehr erfahren', 'elementor-eco' ),
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_secondary_link',
-			[
-				'label'       => __( 'Secondary Button Link', 'elementor-eco' ),
-				'type'        => Controls_Manager::URL,
-				'placeholder' => 'https://...',
-				'condition'   => [ 'show_hero_slide' => 'yes' ],
-			]
-		);
-
-		$this->add_control(
-			'hero_image',
-			[
-				'label'     => __( 'Image', 'elementor-eco' ),
-				'type'      => Controls_Manager::MEDIA,
-				'condition' => [ 'show_hero_slide' => 'yes' ],
 			]
 		);
 
@@ -514,7 +511,36 @@ class FeaturedSliderV2 extends Widget_Base {
 		return $attrs;
 	}
 
-	private function render_hero_slide( $settings, $is_active ) {
+	private function get_hero_slides( $settings ) {
+		if ( ( $settings['show_hero_slide'] ?? '' ) !== 'yes' ) {
+			return [];
+		}
+
+		// The saved first hero remains first, even on widgets created before this feature.
+		$slides     = [ $settings ];
+		$additional = $settings['additional_hero_slides'] ?? [];
+		if ( ! is_array( $additional ) ) {
+			return $slides;
+		}
+
+		foreach ( $additional as $slide ) {
+			if ( ! is_array( $slide ) ) {
+				continue;
+			}
+			// Do not rotate to an empty row that was added but not filled in.
+			if ( empty( $slide['hero_kicker'] ) && empty( $slide['hero_title'] )
+				&& empty( $slide['hero_lead'] ) && empty( $slide['hero_text'] )
+				&& empty( $slide['hero_primary_text'] ) && empty( $slide['hero_secondary_text'] )
+				&& empty( $slide['hero_image']['url'] ) ) {
+				continue;
+			}
+			$slides[] = $slide;
+		}
+
+		return $slides;
+	}
+
+	private function render_hero_slide( $settings, $is_active, $is_first ) {
 		$image_url = '';
 		if ( ! empty( $settings['hero_image']['url'] ) ) {
 			$image_url = $settings['hero_image']['url'];
@@ -524,6 +550,7 @@ class FeaturedSliderV2 extends Widget_Base {
 		$secondary_link = $settings['hero_secondary_link'] ?? [];
 		$primary_tag    = ! empty( $primary_link['url'] ) ? 'a' : 'span';
 		$secondary_tag  = ! empty( $secondary_link['url'] ) ? 'a' : 'span';
+		$heading_tag    = $is_first ? 'h1' : 'h2';
 		?>
 		<div class="eco-featured-slider-v2__panel eco-featured-slider-v2__panel--hero <?php echo $is_active ? 'is-active' : ''; ?>" data-type="hero">
 			<div class="eco-featured-slider-v2__hero-content">
@@ -533,7 +560,7 @@ class FeaturedSliderV2 extends Widget_Base {
 					<?php endif; ?>
 
 					<?php if ( ! empty( $settings['hero_title'] ) ) : ?>
-						<h1 class="eco-featured-slider-v2__hero-title"><?php echo nl2br( esc_html( $settings['hero_title'] ) ); ?></h1>
+						<<?php echo esc_html( $heading_tag ); ?> class="eco-featured-slider-v2__hero-title"><?php echo nl2br( esc_html( $settings['hero_title'] ) ); ?></<?php echo esc_html( $heading_tag ); ?>>
 					<?php endif; ?>
 
 					<?php if ( ! empty( $settings['hero_lead'] ) ) : ?>
@@ -638,14 +665,17 @@ class FeaturedSliderV2 extends Widget_Base {
 	}
 
 	protected function render() {
-		$settings       = $this->get_settings_for_display();
+		$this->render_slider( $this->get_settings_for_display() );
+	}
+
+	private function render_slider( $settings ) {
 		$items          = $settings['items'] ?? [];
-		$show_hero      = ! empty( $settings['show_hero_slide'] ) && $settings['show_hero_slide'] === 'yes';
+		$hero_slides    = $this->get_hero_slides( $settings );
 		$chunks         = ! empty( $items ) ? array_chunk( $items, 3 ) : [];
 		$interval       = ! empty( $settings['interval'] ) ? absint( $settings['interval'] ) : 6000;
 		$autoplay       = ! empty( $settings['autoplay'] ) && $settings['autoplay'] === 'yes';
 		$show_dots      = ! empty( $settings['show_dots'] ) && $settings['show_dots'] === 'yes';
-		$total_panels    = count( $chunks ) + ( $show_hero ? 1 : 0 );
+		$total_panels    = count( $chunks ) + count( $hero_slides );
 		$current_index   = 0;
 
 		if ( $total_panels < 1 ) {
@@ -654,10 +684,10 @@ class FeaturedSliderV2 extends Widget_Base {
 		?>
 		<div class="eco-featured-slider-v2" data-autoplay="<?php echo esc_attr( $autoplay ? 'yes' : 'no' ); ?>" data-interval="<?php echo esc_attr( $interval ); ?>">
 			<div class="eco-featured-slider-v2__viewport">
-				<?php if ( $show_hero ) : ?>
-					<?php $this->render_hero_slide( $settings, $current_index === 0 ); ?>
+				<?php foreach ( $hero_slides as $hero_index => $hero_slide ) : ?>
+					<?php $this->render_hero_slide( $hero_slide, 0 === $current_index, 0 === $hero_index ); ?>
 					<?php $current_index++; ?>
-				<?php endif; ?>
+				<?php endforeach; ?>
 
 				<?php foreach ( $chunks as $chunk ) : ?>
 					<div class="eco-featured-slider-v2__panel eco-featured-slider-v2__panel--cards <?php echo $current_index === 0 ? 'is-active' : ''; ?>" data-type="cards">
