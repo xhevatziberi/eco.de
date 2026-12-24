@@ -929,6 +929,10 @@ msgstr ""
 msgid "Study"
 msgstr ""
 
+#: inc/content-cards-ajax.php widgets/content-cards.php
+msgid "White Paper"
+msgstr ""
+
 #: widgets/content-cards.php:720
 msgid "Study Categories"
 msgstr ""

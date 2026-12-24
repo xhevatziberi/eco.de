@@ -521,7 +521,7 @@ class ContentCardsAjax {
 		}
 
 		if ( $source === 'post_type' ) {
-			return self::post_type_badge( $post_type );
+			return self::post_type_badge( $post_type, $post_id );
 		}
 
 		if ( $source === 'auto' ) {
@@ -533,7 +533,7 @@ class ContentCardsAjax {
 				}
 			}
 
-			return self::post_type_badge( $post_type );
+			return self::post_type_badge( $post_type, $post_id );
 		}
 
 		return '';
@@ -549,7 +549,11 @@ class ContentCardsAjax {
 		return $return;
 	}
 
-	private static function post_type_badge( $post_type ) {
+	private static function post_type_badge( $post_type, $post_id ) {
+		if ( 'study' === $post_type && 'whitepaper' === get_post_meta( $post_id, 'publication_type', true ) ) {
+			return __( 'White Paper', 'elementor-eco' );
+		}
+
 		$labels = [
 			'post'    => 'News',
 			'event'   => 'Event',

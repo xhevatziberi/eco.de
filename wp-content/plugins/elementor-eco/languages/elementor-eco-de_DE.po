@@ -940,6 +940,10 @@ msgstr "Pressekategorien"
 msgid "Study"
 msgstr "Studie"
 
+#: inc/content-cards-ajax.php widgets/content-cards.php
+msgid "White Paper"
+msgstr "Whitepaper"
+
 #: widgets/content-cards.php:720
 msgid "Study Categories"
 msgstr "Studienkategorien"
