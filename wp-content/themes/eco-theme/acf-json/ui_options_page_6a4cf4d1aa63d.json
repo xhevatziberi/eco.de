@@ -1,0 +1,23 @@
+{
+    "key": "ui_options_page_6a4cf4d1aa63d",
+    "title": "eco Settings",
+    "active": true,
+    "menu_order": 0,
+    "page_title": "eco Settings",
+    "menu_slug": "eco-settings",
+    "parent_slug": "options-general.php",
+    "advanced_configuration": 0,
+    "icon_url": "",
+    "menu_title": "",
+    "position": "",
+    "redirect": false,
+    "description": "",
+    "menu_icon": [],
+    "update_button": "Update",
+    "updated_message": "Options Updated",
+    "capability": "edit_posts",
+    "data_storage": "options",
+    "post_id": "",
+    "autoload": 0,
+    "modified": 1790858749
+}

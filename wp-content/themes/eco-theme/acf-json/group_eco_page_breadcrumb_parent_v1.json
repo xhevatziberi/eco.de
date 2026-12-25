@@ -1,0 +1,61 @@
+{
+    "key": "group_eco_page_breadcrumb_parent_v1",
+    "title": "Page Breadcrumbs",
+    "fields": [
+        {
+            "key": "field_eco_page_breadcrumb_parent_v1",
+            "label": "Breadcrumb Parent",
+            "name": "breadcrumb_parent",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Optional. Select the Page or Tile that should appear directly before this page in the breadcrumb trail.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "page",
+                "tile"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 0,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": [],
+            "wpml_cf_preferences": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "allow_ai_access": false,
+    "acfml_field_group_mode": "translation",
+    "modified": 1786996214
+}

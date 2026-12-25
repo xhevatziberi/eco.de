@@ -1,0 +1,2757 @@
+{
+    "key": "group_eco_event_options_v1",
+    "title": "Event Options",
+    "fields": [
+        {
+            "key": "field_eco_event_001",
+            "label": "Basics",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_002",
+            "label": "Event Layout",
+            "name": "event_layout",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Controls which child-theme event template is used.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "small": "Small",
+                "big": "Big"
+            },
+            "default_value": "small",
+            "return_format": "value",
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_003",
+            "label": "Event Source",
+            "name": "event_source",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Required. Used for main filters such as eco Events and Partnerevents.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 1,
+            "taxonomy": "event-source",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "checkbox",
+            "allow_in_bindings": 0,
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_eco_event_004",
+            "label": "Event Label",
+            "name": "event_label",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Visible event label. Terms are managed centrally under Events > Event Labels and can be translated with WPML.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 0,
+            "wpml_cf_preferences": 1,
+            "taxonomy": "event-label",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "field_type": "select",
+            "bidirectional": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_eco_event_077",
+            "label": "Event Format",
+            "name": "event_format",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Optional visible format badge, for example Webinar, On-Premises, Online or Hybrid.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 0,
+            "wpml_cf_preferences": 1,
+            "taxonomy": "event-format",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "field_type": "select",
+            "bidirectional": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_eco_event_005",
+            "label": "Highlight Event",
+            "name": "is_highlight",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Use this event in highlight sections.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_066",
+            "label": "Members Only",
+            "name": "members_only",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Display a Members Only badge on the event hero and event cards.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_006",
+            "label": "Event Color",
+            "name": "event_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Optional accent color for this event. If empty, Big events use #e2001a and Small events use #c2cf00.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "allow_in_bindings": 0,
+            "show_custom_palette": 1,
+            "custom_palette_source": "themejson",
+            "show_color_wheel": 1,
+            "palette_colors": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_068",
+            "label": "Event Color Guide",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "67",
+                "class": "",
+                "id": ""
+            },
+            "message": "<p><strong>eco theme colors<\/strong> — use the Main color as Event Color when the event belongs to one of these themes. The Light color is shown as a reference.<\/p><div style=\"max-width:720px;\"><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;padding:5px 0;border-bottom:2px solid #ddd;\"><strong>Theme<\/strong><strong>Main<\/strong><strong>Light<\/strong><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Geschäftsfelder<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#E2007A;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#E2007A<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#FFEEF7;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FFEEF7<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Politik & Recht<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#009EE0;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#009EE0<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#DCF5FF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#DCF5FF<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Veranstaltungen<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#C2CF00;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#C2CF00<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#EEF3A7;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#EEF3A7<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>News<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#F9B000;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#F9B000<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#FFF2D1;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FFF2D1<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Über uns<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#E2001A;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#E2001A<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#FFD4D8;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FFD4D8<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Studien<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#42EBDD;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#42EBDD<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#C2FEF9;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#C2FEF9<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Interviews<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#FF7300;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FF7300<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#FFDDBF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FFDDBF<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Digitale Infrastruktur<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#223FA1;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#223FA1<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#F0F4FF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#F0F4FF<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>IT-Sicherheit und Vertrauen<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#6B21A8;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#6B21A8<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#F2EDF5;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#F2EDF5<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Cloud Computing<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#5C97FF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#5C97FF<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#DCE8FF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#DCE8FF<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Digitale Geschäftsmodelle<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#D419E0;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#D419E0<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#FEF2FF;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#FEF2FF<\/span><\/div><div style=\"display:grid;grid-template-columns:minmax(210px,1fr) 120px 120px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee;\"><strong>Domains, Names & Numbers<\/strong><span><i style=\"display:inline-block;width:14px;height:14px;background:#35FF7C;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#35FF7C<\/span><span><i style=\"display:inline-block;width:14px;height:14px;background:#CEFCDC;border:1px solid #bbb;border-radius:2px;vertical-align:-2px;margin-right:6px;\"><\/i>#CEFCDC<\/span><\/div><\/div>",
+            "new_lines": "",
+            "esc_html": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_067",
+            "label": "Event Content Color",
+            "name": "event_content_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Controls the text\/icon color used on the Event Color. Automatic chooses the better contrast. Use Dark or Light only when you want to override it.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "automatic": "Automatic",
+                "dark": "Dark",
+                "light": "Light"
+            },
+            "default_value": "automatic",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_007",
+            "label": "Teaser",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_008",
+            "label": "Teaser Title",
+            "name": "teaser_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. If empty, the post title is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_009",
+            "label": "Teaser Text",
+            "name": "teaser_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Short description used for cards and hero subtitle.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_010",
+            "label": "Card Image",
+            "name": "card_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Optional. If empty, featured image is used. Recommended: 1600 × 900 px (16:9). Keep important content centered, as teaser cards may crop the image depending on the selected card ratio.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0,
+            "preview_size": "medium",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_011",
+            "label": "Hero Image",
+            "name": "hero_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Optional. If empty, card image or featured image is used. Recommended: 1920 × 1080 px (16:9). Small events display 16:9; Big events use a full-width cover background and may crop it. Keep important subjects near the center\/right and avoid embedded text.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0,
+            "preview_size": "medium",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_012",
+            "label": "Date & Time",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_013",
+            "label": "Start Date",
+            "name": "start_date",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d.m.Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "allow_in_bindings": 0,
+            "default_to_current_date": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_014",
+            "label": "Start Time",
+            "name": "start_time",
+            "aria-label": "",
+            "type": "time_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "H:i",
+            "return_format": "H:i",
+            "allow_in_bindings": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_015",
+            "label": "End Date",
+            "name": "end_date",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Optional. If empty, the start date is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d.m.Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "allow_in_bindings": 0,
+            "default_to_current_date": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_016",
+            "label": "End Time",
+            "name": "end_time",
+            "aria-label": "",
+            "type": "time_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "H:i",
+            "return_format": "H:i",
+            "allow_in_bindings": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_017",
+            "label": "All Day Event",
+            "name": "all_day_event",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "If enabled, times are ignored for display\/ICS.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_023",
+            "label": "Other Dates",
+            "name": "other_dates",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Additional occurrences for multi-date events.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Date",
+            "rows_per_page": 20,
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_eco_event_018",
+                    "label": "Start Date",
+                    "name": "start_date",
+                    "aria-label": "",
+                    "type": "date_picker",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "d.m.Y",
+                    "return_format": "Ymd",
+                    "first_day": 1,
+                    "allow_in_bindings": 0,
+                    "default_to_current_date": 0,
+                    "parent_repeater": "field_eco_event_023",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_019",
+                    "label": "Start Time",
+                    "name": "start_time",
+                    "aria-label": "",
+                    "type": "time_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "H:i",
+                    "return_format": "H:i",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_eco_event_023",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_020",
+                    "label": "End Date",
+                    "name": "end_date",
+                    "aria-label": "",
+                    "type": "date_picker",
+                    "instructions": "Optional. If empty, the start date is used.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "d.m.Y",
+                    "return_format": "Ymd",
+                    "first_day": 1,
+                    "allow_in_bindings": 0,
+                    "default_to_current_date": 0,
+                    "parent_repeater": "field_eco_event_023",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_021",
+                    "label": "End Time",
+                    "name": "end_time",
+                    "aria-label": "",
+                    "type": "time_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "H:i",
+                    "return_format": "H:i",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_eco_event_023",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_022",
+                    "label": "Date Label",
+                    "name": "date_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Optional label like Day 1, Workshop, Online Session.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_eco_event_023",
+                    "wpml_cf_preferences": 2
+                }
+            ]
+        },
+        {
+            "key": "field_eco_event_069",
+            "label": "Series",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_070",
+            "label": "Event Series",
+            "name": "event_series",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Optional. Assign this event to a series to show related dates\/events on the event page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "event-series",
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "select",
+            "allow_null": 1,
+            "allow_in_bindings": 0,
+            "bidirectional": 0,
+            "multiple": 0,
+            "bidirectional_target": [],
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_071",
+            "label": "Show Series Events",
+            "name": "show_event_series",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Show other events from the same series after the registration section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_072",
+            "label": "Include Past Events",
+            "name": "event_series_include_past",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Off by default so only upcoming events from the same series are shown.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_073",
+            "label": "Series Order",
+            "name": "event_series_order",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Order related events by event date.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "ASC": "Ascending",
+                "DESC": "Descending"
+            },
+            "default_value": "ASC",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_074",
+            "label": "Maximum Series Events",
+            "name": "event_series_max",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Maximum number of related event cards to display.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 3,
+            "min": 1,
+            "max": 12,
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_024",
+            "label": "Location",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_025",
+            "label": "Event Mode",
+            "name": "event_mode",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Used for location display and schema.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "onsite": "On-site",
+                "online": "Online",
+                "hybrid": "Hybrid"
+            },
+            "default_value": "onsite",
+            "return_format": "value",
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_026",
+            "label": "Location Name",
+            "name": "location_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Example: Phantasialand",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_027",
+            "label": "City",
+            "name": "city",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Used on cards and meta display.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_028",
+            "label": "Street",
+            "name": "street",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_029",
+            "label": "ZIP \/ PLZ",
+            "name": "zip_plz",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_030",
+            "label": "Country",
+            "name": "country",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Germany",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_031",
+            "label": "Google Maps URL",
+            "name": "maps_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional route link. When provided, a “Plan route” link is displayed in the Location section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_078",
+            "label": "Display Google Map",
+            "name": "show_google_map",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Off by default. If enabled, a Google Maps frame is generated from Location Name, Street, ZIP \/ PLZ, City and Country.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_032",
+            "label": "Location Image",
+            "name": "location_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Recommended: 1200 × 900 px (4:3). The image is displayed with cover cropping, so keep the important subject centered.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0,
+            "preview_size": "medium",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_033",
+            "label": "Location Description",
+            "name": "location_description",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Optional text for the location section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0,
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_034",
+            "label": "Online Platform",
+            "name": "online_platform",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Example: Zoom. Used when event mode is Online or Hybrid.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_035",
+            "label": "Online URL",
+            "name": "online_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional. Usually not shown publicly unless needed.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_036",
+            "label": "Registration",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_037",
+            "label": "Registration Type",
+            "name": "registration_type",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Expired events hide registration automatically.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "external": "External URL",
+                "pretix": "Pretix Shortcode",
+                "none": "No registration"
+            },
+            "default_value": "external",
+            "return_format": "value",
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_038",
+            "label": "Registration URL",
+            "name": "registration_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "External registration URL.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_eco_event_037",
+                        "operator": "==",
+                        "value": "external"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "67",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_039",
+            "label": "Registration Button Label",
+            "name": "registration_button_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Default in template: Jetzt anmelden.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_eco_event_037",
+                        "operator": "!=",
+                        "value": "none"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Jetzt anmelden",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_040",
+            "label": "Pretix Event Code",
+            "name": "pretix_shortcode",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Enter only the Pretix event code, not the full shortcode or URL.<br>\r\n\r\nExample: <b>sd2030-aug<\/b><br>\r\n\r\nThe website will automatically generate the Pretix shortcode:\r\n[pretix_widget shop_url=\"https:\/\/pretix.eu\/eco\/sd2030-aug\/\"]",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_eco_event_037",
+                        "operator": "==",
+                        "value": "pretix"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "67",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_041",
+            "label": "Registration Intro",
+            "name": "registration_intro",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Optional text above the registration section.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_eco_event_037",
+                        "operator": "!=",
+                        "value": "none"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0,
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_042",
+            "label": "Max Participants",
+            "name": "max_participants",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": "",
+            "max": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "step": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_043",
+            "label": "Price Info",
+            "name": "price_info",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Example: Kostenlos",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_044",
+            "label": "Content",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_076",
+            "label": "Elementor Content Position",
+            "name": "elementor_content_position",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Controls where the free-form Elementor content of the Event is inserted. After Agenda is the default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "after_hero": "After Hero",
+                "after_intro": "After Intro",
+                "after_agenda": "After Agenda",
+                "before_registration": "Before Registration",
+                "after_registration": "After Registration"
+            },
+            "default_value": "after_agenda",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_045",
+            "label": "About \/ Intro Text",
+            "name": "intro",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Main content section below the hero.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0,
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_048",
+            "label": "Benefits",
+            "name": "benefits",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Optional benefits list.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Benefit",
+            "rows_per_page": 20,
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_eco_event_047",
+                    "label": "Text",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_eco_event_048",
+                    "wpml_cf_preferences": 2
+                }
+            ]
+        },
+        {
+            "key": "field_eco_event_049",
+            "label": "Impressions",
+            "name": "impressions",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "Optional image gallery. Recommended: at least 1600 × 1200 px (4:3). Up to 6 images are displayed. For past events, a Flickr album can also be linked below.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min": "",
+            "max": "",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "insert": "append",
+            "preview_size": "medium",
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_079",
+            "label": "Flickr Album URL",
+            "name": "impressions_flickr_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional. The Impressions section is also displayed when only this URL is filled.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "60",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https:\/\/www.flickr.com\/...",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_080",
+            "label": "Flickr Button Label",
+            "name": "impressions_flickr_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. If empty, the translated default “View Flickr album” is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_052",
+            "label": "FAQ",
+            "name": "faq",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add FAQ",
+            "rows_per_page": 20,
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_eco_event_050",
+                    "label": "Question",
+                    "name": "question",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_eco_event_052",
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_eco_event_051",
+                    "label": "Answer",
+                    "name": "answer",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "tabs": "all",
+                    "toolbar": "basic",
+                    "media_upload": 0,
+                    "delay": 0,
+                    "parent_repeater": "field_eco_event_052",
+                    "wpml_cf_preferences": 2
+                }
+            ]
+        },
+        {
+            "key": "field_6a1acc03865a4",
+            "label": "Agenda",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_6a1ac7378df10",
+            "label": "Agenda Days",
+            "name": "agenda_days",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_6a1ac74d8df11",
+            "button_label": "Add Day",
+            "rows_per_page": 20,
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_6a1ac74d8df11",
+                    "label": "Day Label",
+                    "name": "day_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_6a1ac7378df10",
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_6a1ac79e8df12",
+                    "label": "Day Date",
+                    "name": "day_date",
+                    "aria-label": "",
+                    "type": "date_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "d.m.Y",
+                    "return_format": "Ymd",
+                    "first_day": 1,
+                    "default_to_current_date": 0,
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6a1ac7378df10",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_061",
+                    "label": "Agenda Items",
+                    "name": "agenda_items",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add Agenda Item",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_6a1ac7378df10",
+                    "wpml_cf_preferences": 1,
+                    "sub_fields": [
+                        {
+                            "key": "field_eco_event_054",
+                            "label": "Time",
+                            "name": "time",
+                            "aria-label": "",
+                            "type": "time_picker",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "15",
+                                "class": "",
+                                "id": ""
+                            },
+                            "display_format": "H:i",
+                            "return_format": "H:i",
+                            "allow_in_bindings": 0,
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 1
+                        },
+                        {
+                            "key": "field_eco_event_055",
+                            "label": "End Time",
+                            "name": "end_time",
+                            "aria-label": "",
+                            "type": "time_picker",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "15",
+                                "class": "",
+                                "id": ""
+                            },
+                            "display_format": "H:i",
+                            "return_format": "H:i",
+                            "allow_in_bindings": 0,
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 1
+                        },
+                        {
+                            "key": "field_eco_event_056",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "30",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_eco_event_057",
+                            "label": "Description",
+                            "name": "description",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_6a19b3e257cc9",
+                            "label": "Speakers",
+                            "name": "speakers",
+                            "aria-label": "",
+                            "type": "post_object",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "people"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "return_format": "object",
+                            "multiple": 1,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "bidirectional": 0,
+                            "ui": 1,
+                            "bidirectional_target": [],
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 1
+                        },
+                        {
+                            "key": "field_6a19b6e5e8f83",
+                            "label": "Location",
+                            "name": "location",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "20",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_eco_event_059",
+                            "label": "Style",
+                            "name": "style",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "20",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "default": "Default",
+                                "highlight": "Highlight",
+                                "muted": "Muted"
+                            },
+                            "default_value": "default",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 1
+                        },
+                        {
+                            "key": "field_eco_event_060",
+                            "label": "Color",
+                            "name": "color",
+                            "aria-label": "",
+                            "type": "color_picker",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "20",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "enable_opacity": 0,
+                            "return_format": "string",
+                            "allow_in_bindings": 0,
+                            "show_custom_palette": 1,
+                            "custom_palette_source": "themejson",
+                            "show_color_wheel": 1,
+                            "palette_colors": "",
+                            "parent_repeater": "field_eco_event_061",
+                            "wpml_cf_preferences": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_eco_event_062",
+            "label": "People",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_063",
+            "label": "Speakers",
+            "name": "speakers",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Speakers shown in the speaker section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "people"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search"
+            ],
+            "return_format": "object",
+            "min": "",
+            "max": "",
+            "allow_in_bindings": 0,
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0,
+            "bidirectional_target": [],
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_064",
+            "label": "Contact People",
+            "name": "contact_people",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Contact persons shown near the end of the event page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "people"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search"
+            ],
+            "return_format": "object",
+            "min": "",
+            "max": "",
+            "allow_in_bindings": 0,
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0,
+            "bidirectional_target": [],
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_065",
+            "label": "Partners",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_6b10018b6b1d9",
+            "label": "Partner Groups Layout",
+            "name": "partner_groups_layout",
+            "aria-label": "",
+            "type": "radio",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 1,
+            "choices": {
+                "side_by_side": "Side by side",
+                "stacked": "Stacked"
+            },
+            "default_value": "stacked",
+            "return_format": "value",
+            "allow_null": 0,
+            "other_choice": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal",
+            "save_other_choice": 0
+        },
+        {
+            "key": "field_6a1dc5fddbf42",
+            "label": "Partner Groups",
+            "name": "partner_groups",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Partner logos, using the Members & Custom logos.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_6a1dc61ddbf43",
+            "button_label": "Add Partner Group",
+            "rows_per_page": 20,
+            "wpml_cf_preferences": 1,
+            "sub_fields": [
+                {
+                    "key": "field_6a1dc61ddbf43",
+                    "label": "Heading",
+                    "name": "heading",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Optional. Leave empty to show the logos without a partner-group heading.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_6a1dc5fddbf42",
+                    "wpml_cf_preferences": 2
+                },
+                {
+                    "key": "field_6a1dc66bdbf44",
+                    "label": "Color",
+                    "name": "color_type",
+                    "aria-label": "",
+                    "type": "radio",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "platinum": "Platin",
+                        "gold": "Gold",
+                        "silver": "Silber",
+                        "other": "Andere"
+                    },
+                    "default_value": "other",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "other_choice": 0,
+                    "allow_in_bindings": 0,
+                    "layout": "horizontal",
+                    "save_other_choice": 0,
+                    "parent_repeater": "field_6a1dc5fddbf42",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_eco_event_partner_logo_size",
+                    "label": "Logo Size",
+                    "name": "logo_size",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Controls the visual size\/density of all logos in this Partner Group.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "large": "Large",
+                        "normal": "Normal",
+                        "small": "Small"
+                    },
+                    "default_value": "normal",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6a1dc5fddbf42",
+                    "wpml_cf_preferences": 1,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0
+                },
+                {
+                    "key": "field_6a1dc690dbf45",
+                    "label": "Members",
+                    "name": "members",
+                    "aria-label": "",
+                    "type": "relationship",
+                    "instructions": "Select existing members\/partners.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "member"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "filters": [
+                        "search",
+                        "taxonomy"
+                    ],
+                    "return_format": "object",
+                    "min": "",
+                    "max": "",
+                    "allow_in_bindings": 0,
+                    "elements": [
+                        "featured_image"
+                    ],
+                    "bidirectional": 0,
+                    "bidirectional_target": [],
+                    "parent_repeater": "field_6a1dc5fddbf42",
+                    "wpml_cf_preferences": 1
+                },
+                {
+                    "key": "field_6a1dc6b5dbf46",
+                    "label": "Custom Partners",
+                    "name": "custom_partners",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "Add Custom Partner",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add Partner",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_6a1dc5fddbf42",
+                    "wpml_cf_preferences": 1,
+                    "sub_fields": [
+                        {
+                            "key": "field_6a1dc716dbf47",
+                            "label": "Name",
+                            "name": "name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_6a1dc6b5dbf46",
+                            "wpml_cf_preferences": 2
+                        },
+                        {
+                            "key": "field_6a1dc726dbf48",
+                            "label": "Logo",
+                            "name": "logo",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "allow_in_bindings": 0,
+                            "preview_size": "thumbnail",
+                            "parent_repeater": "field_6a1dc6b5dbf46",
+                            "wpml_cf_preferences": 1
+                        },
+                        {
+                            "key": "field_6a1dc741dbf49",
+                            "label": "URL",
+                            "name": "url",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "parent_repeater": "field_6a1dc6b5dbf46",
+                            "wpml_cf_preferences": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_eco_event_081",
+            "label": "Section Labels",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0,
+            "wpml_cf_preferences": 1
+        },
+        {
+            "key": "field_eco_event_82",
+            "label": "Intro Eyebrow",
+            "name": "intro_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_83",
+            "label": "Intro Title",
+            "name": "intro_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_84",
+            "label": "Partners Eyebrow",
+            "name": "partners_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_85",
+            "label": "Partners Title",
+            "name": "partners_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_86",
+            "label": "Impressions Eyebrow",
+            "name": "impressions_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_87",
+            "label": "Impressions Title",
+            "name": "impressions_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_88",
+            "label": "Speakers Eyebrow",
+            "name": "speakers_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_89",
+            "label": "Speakers Title",
+            "name": "speakers_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_90",
+            "label": "Agenda Eyebrow",
+            "name": "agenda_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_91",
+            "label": "Agenda Title",
+            "name": "agenda_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_92",
+            "label": "Location Eyebrow",
+            "name": "location_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_93",
+            "label": "Location Title",
+            "name": "location_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_94",
+            "label": "Registration \/ Ticketshop Eyebrow",
+            "name": "registration_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_95",
+            "label": "Registration \/ Ticketshop Title",
+            "name": "registration_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_96",
+            "label": "Event Series Eyebrow",
+            "name": "series_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_075",
+            "label": "Event Series Title",
+            "name": "event_series_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. If empty, the Event Series term name is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_97",
+            "label": "FAQ Eyebrow",
+            "name": "faq_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_98",
+            "label": "FAQ Title",
+            "name": "faq_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_99",
+            "label": "Contact Persons Eyebrow",
+            "name": "contacts_section_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_eco_event_100",
+            "label": "Contact Persons Title",
+            "name": "contacts_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "wpml_cf_preferences": 2
+        },
+        {
+            "key": "field_6b0b323c1e7b8",
+            "label": "Benefits Title",
+            "name": "benefits_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty to use the translated default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 2,
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b103917321c0",
+            "label": "Order",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 0,
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0
+        },
+        {
+            "key": "field_6b1039483ecc8",
+            "label": "Section Order",
+            "name": "event_section_order",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Drag and drop the sections to change their display order.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "wpml_cf_preferences": 2,
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "event"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Event fields for the eco theme event templates.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "acfml_field_group_mode": "translation",
+    "modified": 1798015998
+}
