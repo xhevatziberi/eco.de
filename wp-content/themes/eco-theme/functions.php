@@ -60,3 +60,4 @@ require_once get_stylesheet_directory() . '/inc/event-taxonomy-admin.php';
 require_once get_stylesheet_directory() . '/inc/elementor-template-restrictions.php';
 require_once get_stylesheet_directory() . '/inc/admin-styles.php';
 require_once get_stylesheet_directory() . '/inc/quick-edit-tag-restrictions.php';
+require_once get_stylesheet_directory() . '/inc/post-editor-tag-restrictions.php';
