@@ -60,10 +60,12 @@ The counts above record the initial implementation; update the expected counts w
 
 ### 1. Author locally
 
+Both Git-first (direct JSON changes reviewed with application code) and GUI-first (the developer saves through SCF locally, then commits generated JSON) are supported. For agent-assisted work, follow the Git-first default in [AGENTS.md](../AGENTS.md).
+
 1. Start from the current repository state with a clean working tree (or use a dedicated feature branch).
-2. Make changes in SCF on `eco.test` and save the relevant field group, post type, taxonomy or options page. SCF updates the corresponding JSON automatically.
+2. For GUI-first authoring, make changes in SCF on `eco.test` and save the relevant field group, post type, taxonomy or options page. SCF updates the corresponding JSON automatically. For Git-first work, proceed with the JSON change and local synchronization described below.
 3. Review the resulting JSON changes. Include related PHP, Elementor widget code or styles in the same feature change when necessary. Elementor templates themselves are database content and require their own deployment process if changed.
-4. If a definition is edited directly in JSON, keep the original keys and use a current `modified` Unix timestamp for an intentionally changed definition. Run the SCF dry run locally, synchronize the expected definition into the local DB and verify runtime and WPML behavior before committing. Prefer SCF's native save UI for ordinary schema changes.
+4. For agent-assisted changes, prefer the Git-first workflow: inspect the existing definition and make the corresponding JSON changes with the related application code instead of requiring the developer to create or duplicate fields in the GUI. Keep the original keys and use the actual current `modified` Unix timestamp for an intentionally changed definition. Run the SCF dry run locally, synchronize the expected definition into the local DB and verify runtime and WPML behavior before finalizing the change. The native SCF save UI remains an equally valid local authoring option when the developer chooses it.
 
 Review the files from the WordPress repository root in Git Bash:
 
