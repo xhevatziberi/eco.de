@@ -135,6 +135,14 @@ function eco_theme_get_news_breadcrumb_parent_page_id() {
 }
 
 /**
+ * Get the Press breadcrumb parent page ID.
+ * @return int
+ */
+function eco_theme_get_press_breadcrumb_parent_page_id() {
+	return eco_theme_get_breadcrumb_parent_page_id( 'press_breadcrumb_parent_page' );
+}
+
+/**
  * Get the Studies breadcrumb parent page ID.
  *
  * @return int
@@ -325,7 +333,7 @@ function eco_theme_yoast_parent_page_breadcrumbs( $links ) {
 
 	$parent_pages = [
 		'post'    => eco_theme_get_news_breadcrumb_parent_page_id(),
-		'press'   => eco_theme_get_news_breadcrumb_parent_page_id(),
+		'press'   => eco_theme_get_press_breadcrumb_parent_page_id(),
 		'study'   => eco_theme_get_studies_breadcrumb_parent_page_id(),
 		'podcast' => eco_theme_get_podcasts_breadcrumb_parent_page_id(),
 	];
