@@ -914,7 +914,7 @@ msgstr "Beitragskategorien"
 
 #: widgets/content-cards.php:714
 msgid "Post Tags"
-msgstr "Beitrags-Schlagwörter"
+msgstr "Beitrags-Tags"
 
 #: widgets/content-cards.php:715
 msgid "Event Categories"
@@ -922,7 +922,7 @@ msgstr "Veranstaltungskategorien"
 
 #: widgets/content-cards.php:716
 msgid "Event Tags"
-msgstr "Veranstaltungs-Schlagwörter"
+msgstr "Veranstaltungs-Tags"
 
 #: widgets/content-cards.php:717
 msgid "Event Types"
@@ -938,7 +938,7 @@ msgstr "Pressekategorien"
 
 #: widgets/content-cards.php:720
 msgid "Press Tags"
-msgstr "Presse-Schlagwörter"
+msgstr "Presse-Tags"
 
 #: inc/content-cards-ajax.php widgets/content-cards.php
 msgid "Study"
@@ -991,7 +991,7 @@ msgstr "Download-Kategorien"
 
 #: widgets/downloads.php:131
 msgid "Download Tags"
-msgstr "Download-Schlagwörter"
+msgstr "Download-Tags"
 
 #: widgets/downloads.php:145
 msgid "ACF Category Field Name"
@@ -999,11 +999,11 @@ msgstr "ACF-Kategoriefeldname"
 
 #: widgets/downloads.php:159
 msgid "ACF Tag Field Name"
-msgstr "ACF-Schlagwortfeldname"
+msgstr "ACF-Tag-Feldname"
 
 #: widgets/downloads.php:173
 msgid "Category / Tag Relation"
-msgstr "Kategorie-/Schlagwort-Beziehung"
+msgstr "Kategorie-/Tag-Beziehung"
 
 #: widgets/downloads.php:177
 msgid "AND — match both"
@@ -1063,11 +1063,11 @@ msgstr "Nur Kategorien"
 
 #: widgets/downloads.php:270
 msgid "Tags only"
-msgstr "Nur Schlagwörter"
+msgstr "Nur Tags"
 
 #: widgets/downloads.php:271
 msgid "Categories and tags"
-msgstr "Kategorien und Schlagwörter"
+msgstr "Kategorien und Tags"
 
 #: widgets/downloads.php:300
 msgid "Date Label"
@@ -1800,11 +1800,11 @@ msgstr "Mitgliederkategorien"
 
 #: widgets/member-carousel.php:74
 msgid "Member Tags"
-msgstr "Mitglieder-Schlagwörter"
+msgstr "Mitglieder-Tags"
 
 #: widgets/member-carousel.php:86
 msgid "Category and Tag Relation"
-msgstr "Kategorie- und Schlagwort-Beziehung"
+msgstr "Kategorie- und Tag-Beziehung"
 
 #: widgets/member-carousel.php:90
 msgid "Match both"
@@ -2238,7 +2238,7 @@ msgstr "Terme"
 #: widgets/tile-feature-list.php:65 widgets/tile-icon-grid.php:51
 msgid "Select one or more tile tags/categories. Leave empty to show all tiles."
 msgstr ""
-"Wählen Sie ein oder mehrere Kachel-Schlagwörter/Kategorien aus. Leer lassen, "
+"Wählen Sie ein oder mehrere Kachel-Tags/Kategorien aus. Leer lassen, "
 "um alle Kacheln anzuzeigen."
 
 #: widgets/tile-feature-list.php:75 widgets/tile-icon-grid.php:58
@@ -2300,7 +2300,7 @@ msgstr "Beschreibungs-Typografie"
 
 #: widgets/tile-feature-list.php:403 widgets/tile-icon-grid.php:101
 msgid "Tile Tags"
-msgstr "Kachel-Schlagwörter"
+msgstr "Kachel-Tags"
 
 #: widgets/tile-feature-list.php:404 widgets/tile-icon-grid.php:102
 msgid "Tile Categories"
