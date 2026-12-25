@@ -717,6 +717,7 @@ class ContentCards extends Widget_Base {
 			'event-type'       => __( 'Event Types', 'elementor-eco' ),
 			'podcast-category' => __( 'Podcast Categories', 'elementor-eco' ),
 			'press-category'   => __( 'Press Categories', 'elementor-eco' ),
+			'press-tag'        => __( 'Press Tags', 'elementor-eco' ),
 			'study-category'   => __( 'Study Categories', 'elementor-eco' ),
 		];
 

@@ -936,11 +936,15 @@ msgstr "Podcast-Kategorien"
 msgid "Press Categories"
 msgstr "Pressekategorien"
 
+#: widgets/content-cards.php:720
+msgid "Press Tags"
+msgstr "Presse-Schlagwörter"
+
 #: inc/content-cards-ajax.php widgets/content-cards.php
 msgid "Study"
 msgstr "Studie"
 
-#: widgets/content-cards.php:720
+#: widgets/content-cards.php:721
 msgid "Study Categories"
 msgstr "Studienkategorien"
 

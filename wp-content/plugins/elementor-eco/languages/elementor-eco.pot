@@ -925,11 +925,15 @@ msgstr ""
 msgid "Press Categories"
 msgstr ""
 
+#: widgets/content-cards.php:720
+msgid "Press Tags"
+msgstr ""
+
 #: inc/content-cards-ajax.php widgets/content-cards.php
 msgid "Study"
 msgstr ""
 
-#: widgets/content-cards.php:720
+#: widgets/content-cards.php:721
 msgid "Study Categories"
 msgstr ""
 
